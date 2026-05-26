@@ -35,15 +35,21 @@ sudo apt install -y apache2 certbot python3-certbot-apache git
 sudo a2enmod rewrite headers ssl
 ```
 
-Clone the site and install the vhost:
+Extract the site bundle (a zip of this repo) into the document root and
+install the vhost:
 
 ```sh
-sudo git clone git@github.com:ether-labs-tech/accessvector-site.git /var/www/accessvector
-sudo cp /var/www/accessvector/deploy/accessvector.conf /etc/apache2/sites-available/
+sudo mkdir -p /var/www/accessvector
+sudo unzip -o accessvector-site.zip -d /var/www/accessvector
+sudo chown -R www-data:www-data /var/www/accessvector
 sudo a2ensite accessvector
 sudo a2dissite 000-default
-sudo systemctl reload apache2
+sudo /var/www/accessvector/deploy/deploy.sh
 ```
+
+`deploy.sh` copies `deploy/accessvector.conf` into
+`/etc/apache2/sites-available/`, runs `apache2ctl configtest`, and
+reloads Apache.
 
 Obtain a TLS cert (certbot writes to the paths the vhost expects):
 
@@ -56,14 +62,19 @@ For a different domain, edit `ServerName`, `ServerAlias`, and the
 
 ## Updating the live site
 
+When you receive a new bundle, extract it over the existing document
+root and run the deploy script:
+
 ```sh
+sudo unzip -o accessvector-site.zip -d /var/www/accessvector
+sudo chown -R www-data:www-data /var/www/accessvector
 sudo /var/www/accessvector/deploy/deploy.sh
 ```
 
-The script fast-forwards `main`, reinstalls the vhost only if
-`deploy/accessvector.conf` has changed (running `apache2ctl configtest`
-before reloading), and otherwise touches nothing — Apache serves static
-files live on every request.
+The script reinstalls the vhost only if `deploy/accessvector.conf` has
+changed (running `apache2ctl configtest` before reloading), and
+otherwise touches nothing — Apache serves static files live on every
+request, so simply overwriting them is the update.
 
 ## Project structure
 

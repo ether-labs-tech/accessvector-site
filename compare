@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/av.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Makes Us Different - AccessVector</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+  <style>
+    /* Define primary colors (adjust as needed) */
+    :root {
+      --gradient: linear-gradient(45deg, #ffffff 0%, #f87171 30%, #67e8f9 70%);
+
+    }
+    /* ============ Desktop Table Version ============ */
+    /* Wrap the table in a container that’s positioned relative */
+    .table-container {
+      position: relative;
+    }
+    /* Draw one continuous rounded box around the AccessVector (3rd) column.
+       Here we assume the first two columns are 30% each and the third is 40%. */
+    .table-container::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 60%; /* 30% + 30% */
+      width: 40%;
+      height: 100%;
+      pointer-events: none;
+      border: 6px solid transparent;
+      border-radius: 12px;
+      border-image: linear-gradient(45deg, #fff 0%, var(--primary-red) 30%, var(--primary-cyan) 70%) 1;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    /* ============ Mobile Card Version ============ */
+    /* Each mobile card will be styled with a dark background, rounded corners, and spacing.
+       The AccessVector section will get a gradient border. */
+    .mobile-card {
+      background-color: #2d2d2d;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .gradient-border {
+      padding: 1rem;
+      border: 4px solid transparent;
+      border-radius: 0.5rem;
+      /* Use the gradient for the border */
+      border-image: linear-gradient(45deg, #fff 0%, var(--primary-red) 30%, var(--primary-cyan) 70%) 1;
+    }
+.contact-button {
+    background: linear-gradient(to right, var(--primary-red), rgba(239, 68, 68, 0.8));
+    color: white;       
+    padding: 1rem 2rem;
+    border-radius: 0.5rem;
+    display: inline-flex; 
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;    
+}
+
+  </style>
+</head>
+<body class="bg-black">
+  <!-- Background Elements -->
+  <div class="background-wrapper"></div>
+  <canvas id="particleCanvas" class="particle-field"></canvas>
+  <div class="bg-gradient"></div>
+
+  
+    <!-- Navigation -->
+    <nav>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-4">
+                    <a href="/" class="flex items-center space-x-4" title="Go to Homepage">
+                        <img src="/av.svg" alt="AccessVector Logo" class="h-8 w-auto nav-logo">
+                        <span class="text-2xl font-bold gradient-text">AccessVector™</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="/#service" class="nav-link">Overview</a>
+                    <a href="/#features" class="nav-link">What We Assess</a>
+                    <a href="/#how-it-works-section" class="nav-link">How It Works</a>
+                    <a href="/compare" class="nav-link">Why Us</a>
+                    <a href="/founder" class="nav-link">Founder</a>
+                    <a href="mailto:justin@accessvector.ai?subject=Request%20AccessVector%20Demo" class="contact-button animate-glow">
+                        <i data-feather="zap"></i>
+                        Request Demo
+                    </a>
+                </div>
+                <button class="md:hidden mobile-menu-button">
+                    <i data-feather="menu" class="h-6 w-6 text-gray-400"></i>
+                </button>
+            </div>
+        </div>
+    
+ 
+    <!-- Mobile Menu -->
+    <div class="mobile-menu hidden md:hidden">
+        <div class="px-4 pt-2 pb-4 space-y-3 bg-black/95 backdrop-blur-xl border-t border-red-900/20">
+            <a href="/#service" class="mobile-link">Overview</a>
+            <a href="/#features" class="mobile-link">What We Assess</a>
+            <a href="/#how-it-works-section" class="mobile-link">How It Works</a>
+            <a href="/compare" class="mobile-link">Why Us</a>
+            <a href="/founder" class="mobile-link">Founder</a>
+            <a href="mailto:justin@accessvector.ai?subject=Request%20AccessVector%20Demo" class="mobile-link contact-button-mobile">
+                <i data-feather="zap"></i>
+                Request Demo
+            </a>
+        </div>
+    </div>
+    </nav>
+
+
+
+
+  <!-- Content Wrapper -->
+  <div class="content-wrapper">
+    <!-- Hero Section -->
+    <div class="relative py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6 gradient-text-hero">
+          What Makes Us Different
+        </h1>
+      </div>
+    </div>
+
+    <!-- Desktop Table Version (visible on md and up) -->
+    <div class="table-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24 hidden md:block">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-700">
+          <thead>
+            <tr>
+              <th style="width: 30%;" class="px-6 py-3 text-left text-sm font-bold text-gray-200 uppercase tracking-wider">
+                Category
+              </th>
+              <th style="width: 30%;" class="px-6 py-3 text-left text-sm font-bold text-gray-200 uppercase tracking-wider">
+                The Competition
+              </th>
+              <th style="width: 40%;" class="px-6 py-3 accessvector text-left text-sm font-bold uppercase tracking-wider">
+                <span class="gradient-text text-2xl font-bold">AccessVector</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-300 divide-y divide-gray-700">
+            <tr>
+              <td class="px-6 py-4 font-semibold">Pricing &amp; Accessibility</td>
+              <td class="px-6 py-4">
+                <ul class="list-disc ml-5 space-y-1">
+                  <li>Professional penetration testing starts at $10,000+ for limited scope.</li>
+                  <li>Cost-prohibitive for small businesses.</li>
+                </ul>
+              </td>
+              <td class="px-6 py-4 accessvector">
+                <ul class="list-disc ml-5 space-y-1">
+                  <li>Flexible pricing models for MSPs and businesses.</li>
+                  <li>Accessible for small and medium-sized businesses.</li>
+                  <li>Priced as a fraction of traditional penetration testing.</li>
+                  <li>Assessment-based pricing tailored to environment size and complexity.</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-semibold">AI &amp; Autonomy</td>
+              <td class="px-6 py-4">
+                <ul class="list-disc ml-5 space-y-1">
+                  <li>Uses AI-driven techniques.</li>
+                  <li>Unclear if advanced reasoning systems (e.g., LLMs) are employed.</li>
+                </ul>
+              </td>
+              <td class="px-6 py-4 accessvector">
+                <ul class="list-disc ml-5 space-y-1">
+                  <li>AI-assisted analysis for adaptive reasoning and contextual awareness.</li>
+                  <li>Intelligent correlation of findings into realistic attack paths.</li>
+                  <li>Prioritized results based on actual impact, not raw vulnerability counts.</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-semibold">Deployment Model</td>
+              <td class="px-6 py-4">
+                <ul class="list-disc ml-5 space-y-1">
+                  <li>Requires deployment of a dedicated host via Docker or VM.</li>
+                  <li>Integration with Active Directory is necessary, involving IT staff.</li>
+                  <li>Permanent installation increases the attack surface.</li>
+                </ul>
+              </td>
+              <td class="px-6 py-4 accessvector">
+                <ul class="list-disc ml-5 space-y-1">
+                  <li>Lightweight internal agent deployed with explicit authorization.</li>
+                  <li>Runs only during time-bound assessments.</li>
+                  <li>Non-disruptive and designed for production environments.</li>
+                  <li>Does not create persistent access into the environment.</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-semibold">Ease of Use &amp; Setup</td>
+              <td class="px-6 py-4">
+                <ul class="list-disc ml-5 space-y-1">
+                  <li>Command-line-heavy setup requiring SSH access.</li>
+                  <li>Complex configuration UI; users must manually select vulnerabilities and services.</li>
+                </ul>
+              </td>
+              <td class="px-6 py-4 accessvector">
+                <ul class="list-disc ml-5 space-y-1">
+                  <li>Fully managed through an intuitive customer portal.</li>
+                  <li>Simple configuration with automated setup.</li>
+                  <li>Clear recommendations with risk explanations.</li>
+                  <li>Expert-guided analysis and human-validated results.</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-semibold">Security Posture &amp; Attack Surface</td>
+              <td class="px-6 py-4">
+                <ul class="list-disc ml-5 space-y-1">
+                  <li>Penetration testing tools deployed during assessments can be inadvertently left behind.</li>
+                  <li>Residual tools and artifacts may increase liabilities if not properly cleaned up.</li>
+                </ul>
+              </td>
+              <td class="px-6 py-4 accessvector">
+                <ul class="list-disc ml-5 space-y-1">
+                  <li>Runs on-demand during assessments only.</li>
+                  <li>Controlled, non-disruptive collection of security signals.</li>
+                  <li>Minimizes persistent security risks and attack surface.</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-semibold">Strategic Positioning</td>
+              <td class="px-6 py-4">
+                <ul class="list-disc ml-5 space-y-1">
+                  <li>Tailored for large enterprises with dedicated security teams.</li>
+                </ul>
+              </td>
+              <td class="px-6 py-4 accessvector">
+                <ul class="list-disc ml-5 space-y-1">
+                  <li>Designed for small and medium-sized businesses and MSPs.</li>
+                  <li>Prioritizes simplicity, affordability, and practical security insight.</li>
+                  <li>Bridges the gap between basic MSP tooling and full penetration tests.</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Mobile Card Version (visible on mobile devices) -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24 block md:hidden">
+      <!-- Card for "Pricing & Accessibility" -->
+      <div class="mobile-card">
+        <h3 class="text-xl font-bold text-gray-200 mb-2">Pricing &amp; Accessibility</h3>
+        <div class="mb-4">
+          <h4 class="text-lg font-bold text-gray-200">The Competition</h4>
+          <ul class="list-disc ml-5 text-gray-300">
+            <li>Professional penetration testing starts at $10,000+ for limited scope.</li>
+            <li>Cost-prohibitive for small businesses.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-bold text-gray-200">AccessVector</h4>
+          <div class="gradient-border">
+            <ul class="list-disc ml-5 text-gray-300">
+              <li>Flexible pricing models for MSPs and businesses.</li>
+              <li>Accessible for small and medium-sized businesses.</li>
+              <li>Priced as a fraction of traditional penetration testing.</li>
+              <li>Assessment-based pricing tailored to environment size and complexity.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Card for "AI & Autonomy" -->
+      <div class="mobile-card">
+        <h3 class="text-xl font-bold text-gray-200 mb-2">AI &amp; Autonomy</h3>
+        <div class="mb-4">
+          <h4 class="text-lg font-bold text-gray-200">The Competition</h4>
+          <ul class="list-disc ml-5 text-gray-300">
+            <li>Uses AI-driven techniques.</li>
+            <li>Unclear if advanced reasoning systems (e.g., LLMs) are employed.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-bold text-gray-200">AccessVector</h4>
+          <div class="gradient-border">
+            <ul class="list-disc ml-5 text-gray-300">
+              <li>AI-assisted analysis for adaptive reasoning and contextual awareness.</li>
+              <li>Intelligent correlation of findings into realistic attack paths.</li>
+              <li>Prioritized results based on actual impact, not raw vulnerability counts.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Card for "Deployment Model" -->
+      <div class="mobile-card">
+        <h3 class="text-xl font-bold text-gray-200 mb-2">Deployment Model</h3>
+        <div class="mb-4">
+          <h4 class="text-lg font-bold text-gray-200">The Competition</h4>
+          <ul class="list-disc ml-5 text-gray-300">
+            <li>Requires deployment of a dedicated host via Docker or VM.</li>
+            <li>Integration with Active Directory is necessary, involving IT staff.</li>
+            <li>Permanent installation increases the attack surface.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-bold text-gray-200">AccessVector</h4>
+          <div class="gradient-border">
+            <ul class="list-disc ml-5 text-gray-300">
+              <li>Lightweight internal agent deployed with explicit authorization.</li>
+              <li>Runs only during time-bound assessments.</li>
+              <li>Non-disruptive and designed for production environments.</li>
+              <li>Does not create persistent access into the environment.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Card for "Ease of Use & Setup" -->
+      <div class="mobile-card">
+        <h3 class="text-xl font-bold text-gray-200 mb-2">Ease of Use &amp; Setup</h3>
+        <div class="mb-4">
+          <h4 class="text-lg font-bold text-gray-200">The Competition</h4>
+          <ul class="list-disc ml-5 text-gray-300">
+            <li>Command-line-heavy setup requiring SSH access.</li>
+            <li>Complex configuration UI; users must manually select vulnerabilities and services.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-bold text-gray-200">AccessVector</h4>
+          <div class="gradient-border">
+            <ul class="list-disc ml-5 text-gray-300">
+              <li>Fully managed through an intuitive customer portal.</li>
+              <li>Simple configuration with automated setup.</li>
+              <li>Clear recommendations with risk explanations.</li>
+              <li>Expert-guided analysis and human-validated results.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Card for "Security Posture & Attack Surface" -->
+      <div class="mobile-card">
+        <h3 class="text-xl font-bold text-gray-200 mb-2">Security Posture &amp; Attack Surface</h3>
+        <div class="mb-4">
+          <h4 class="text-lg font-bold text-gray-200">The Competition</h4>
+          <ul class="list-disc ml-5 text-gray-300">
+            <li>Penetration testing tools deployed during assessments can be inadvertently left behind.</li>
+            <li>Residual tools and artifacts may increase liabilities if not properly cleaned up.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-bold text-gray-200">AccessVector</h4>
+          <div class="gradient-border">
+            <ul class="list-disc ml-5 text-gray-300">
+              <li>Runs on-demand during assessments only.</li>
+              <li>Controlled, non-disruptive collection of security signals.</li>
+              <li>Minimizes persistent security risks and attack surface.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Card for "Strategic Positioning" -->
+      <div class="mobile-card">
+        <h3 class="text-xl font-bold text-gray-200 mb-2">Strategic Positioning</h3>
+        <div class="mb-4">
+          <h4 class="text-lg font-bold text-gray-200">The Competition</h4>
+          <ul class="list-disc ml-5 text-gray-300">
+            <li>Tailored for large enterprises with dedicated security teams.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-bold text-gray-200">AccessVector</h4>
+          <div class="gradient-border">
+            <ul class="list-disc ml-5 text-gray-300">
+              <li>Designed for small and medium-sized businesses and MSPs.</li>
+              <li>Prioritizes simplicity, affordability, and practical security insight.</li>
+              <li>Bridges the gap between basic MSP tooling and full penetration tests.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Future Plans Section -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+      <h2 class="text-3xl font-bold text-center mb-8 gradient-text">Future Plans</h2>
+      <ul class="list-disc ml-10 text-gray-300 space-y-2 text-lg">
+        <li>
+          <strong>Enhanced Compliance Controls:</strong> Integration of compliance standards such as HIPAA, PCI-DSS, GDPR, NIST SP 800-53, ISO/IEC 27001, and CMMC to further support regulated industries.
+        </li>
+        <li>
+          <strong>Autonomous Aggressors for Training:</strong> Development of autonomous aggressors for blue team training engagements and exercises, simulating realistic adversary tactics.
+        </li>
+        <li>
+          <strong>MSP Integration:</strong> Planned feature to connect users with a network of partner Managed Security Providers (MSPs) for assistance in implementing recommended security fixes.
+        </li>
+        <li>
+          <strong>Market Expansion:</strong> Planned expansion to serve medium and large businesses, while continuing to offer simplicity, affordability, and advanced automation for small businesses and home networks.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Invest Now Button -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 text-center">
+      <a href="/#investors" class="contact-button animate-glow">
+        Invest Now!
+      </a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-zinc-900/50 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center text-gray-400">
+        <p>&copy; AccessVector™ is a registered trademark of AccessVector Inc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      feather.replace();
+    });
+  </script>
+  <script>
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "q374igllhp");
+  </script>
+</body>
+</html>
+

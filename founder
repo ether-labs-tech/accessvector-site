@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/av.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary Meta Tags -->
+    <title>About the Founder | AccessVector</title>
+    <meta name="title" content="About the Founder | AccessVector" />
+    <meta name="description" content="Meet the founder of AccessVector, an NSA/USCYBERCOM-trained expert in offensive cyber operations and AI researcher at AFIT." />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://accessvector.ai/about-the-founder" />
+    <meta property="og:title" content="About the Founder | AccessVector" />
+    <meta property="og:description" content="Meet the founder of AccessVector, an NSA/USCYBERCOM-trained expert in offensive cyber operations and AI researcher at AFIT." />
+    
+    <!-- Fonts & Styles -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <link href="how-it-works.css" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+    <!-- Fixed background -->
+    <div class="background-wrapper"></div>
+    <canvas id="particleCanvas" class="particle-field"></canvas>
+    <div class="bg-gradient"></div>
+
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-4">
+                    <a href="/" class="flex items-center space-x-4" title="Go to Homepage">
+                        <img src="/av.svg" alt="AccessVector Logo" class="h-8 w-auto nav-logo">
+                        <span class="text-2xl font-bold gradient-text">AccessVector™</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="/#service" class="nav-link">Overview</a>
+                    <a href="/#features" class="nav-link">What We Assess</a>
+                    <a href="/#how-it-works-section" class="nav-link">How It Works</a>
+                    <a href="/compare" class="nav-link">Why Us</a>
+                    <a href="/founder" class="nav-link">Founder</a>
+                    <a href="mailto:justin@accessvector.ai?subject=Request%20AccessVector%20Demo" class="contact-button animate-glow">
+                        <i data-feather="zap"></i>
+                        Request Demo
+                    </a>
+                </div>
+                <button class="md:hidden mobile-menu-button">
+                    <i data-feather="menu" class="h-6 w-6 text-gray-400"></i>
+                </button>
+            </div>
+        </div>
+    
+ 
+    <!-- Mobile Menu -->
+    <div class="mobile-menu hidden md:hidden">
+        <div class="px-4 pt-2 pb-4 space-y-3 bg-black/95 backdrop-blur-xl border-t border-red-900/20">
+            <a href="/#service" class="mobile-link">Overview</a>
+            <a href="/#features" class="mobile-link">What We Assess</a>
+            <a href="/#how-it-works-section" class="mobile-link">How It Works</a>
+            <a href="/compare" class="mobile-link">Why Us</a>
+            <a href="/founder" class="mobile-link">Founder</a>
+            <a href="mailto:justin@accessvector.ai?subject=Request%20AccessVector%20Demo" class="mobile-link contact-button-mobile">
+                <i data-feather="zap"></i>
+                Request Demo
+            </a>
+        </div>
+    </div>
+    </nav>
+
+    <!-- Content wrapper -->
+    <div class="content-wrapper">
+        <!-- About the Founder Section -->
+        <div class="relative py-24">
+            <!-- Photo at the Top -->
+            <div class="flex justify-center mb-8">
+                <img src="/founder.jpg" alt="Justin Smith - Founder of AccessVector" class="w-48 h-48 rounded-full border-4 border-red-500 shadow-lg">
+            </div>
+
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold gradient-text mb-8">Meet the Founder</h1>
+
+                <div class="text-left text-gray-400 space-y-6">
+                    <p>
+                        <strong class="text-white">Justin Smith</strong> is a <strong>cyber warfare expert and AI researcher</strong> with over a decade of experience in <strong>offensive cyber operations</strong>. Trained by <strong>NSA and USCYBERCOM</strong>, he holds a <strong>Master's degree in Cyber Operations from the U.S. Air Force Institute of Technology (AFIT)</strong> and has led offensive operations, penetration testing, and red teaming missions for military and government organizations.
+                    </p>
+
+                    <p>
+                        Justin led weapons and tactics development for two <strong>US Cyber Command task forces</strong>, served as operations lead for a joint task force during crisis response, and helped establish <strong>Air Combat Command's</strong> offensive training pipeline. He founded <strong>AccessVector</strong> to make practical internal security assessment accessible to small and medium businesses and Managed Service Providers (MSPs)—delivering enterprise-level security insights without enterprise pricing or complexity.
+                    </p>
+                </div>
+
+                <!-- Education and Certifications Section -->
+                <div class="mt-12 bg-black/40 p-6 rounded-lg border border-red-900/20 max-w-3xl mx-auto">
+                    <h3 class="text-xl font-semibold text-white mb-4">Education</h3>
+                    <ul class="list-disc list-inside text-gray-400 space-y-2">
+                        <li>PhD Student in Offensive Cyber Engineering, Capitol Technology University</li>
+                        <li>Master's Degree in Cyber Operations, AFIT</li>
+                        <li>Bachelor's Degree in Cybersecurity, UMGC</li>
+                        <li>Associate Degree in Cybersecurity, CCAF</li>
+                        <li>Associate Degree in Critical Infrastructure, CCAF</li>
+                    </ul>
+                    <h3 class="text-xl font-semibold text-white mb-4 mt-6">Certifications</h3>
+                    <ul class="list-disc list-inside text-gray-400 space-y-2">
+                        <li>USCYBERCOM Certified Offensive Cyber Operator</li>
+                        <li>GIAC Advisory Board Member</li>
+                        <li>GIAC Certified Forensic Analyst (GCFA)</li>
+                        <li>GIAC Penetration Tester (GPEN)</li>
+                        <li>GIAC Web Application Penetration Tester (GWAPT)</li>
+                        <li>GIAC Red Team Professional (GRTP)</li>
+                        <li>CompTIA Linux+ Certification</li>
+                        <li>CompTIA Network Vulnerability Assessment Professional (CNVP)</li>
+                        <li>CompTIA Security+ ce Certification</li>
+                        <li>CompTIA PenTest+ ce Certification</li>
+                    </ul>
+                    <a href="https://www.credly.com/users/justin.s" target="_blank" class="mt-4 inline-flex items-center text-blue-400 hover:text-blue-500">
+                        <img src="/credly-icon.png" alt="Credly Icon" class="h-6 w-6 mr-2"> View Credentials on Credly
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <section class="py-16 text-center">
+            <h2 class="text-3xl font-semibold text-white">Connect with Justin</h2>
+            <p class="text-lg text-gray-400 mt-2">Want to learn more about AccessVector or discuss how security assessment can benefit your organization?</p>
+            <div class="mt-6 flex flex-wrap justify-center gap-4">
+                <a href="mailto:justin@accessvector.ai?subject=Request%20AccessVector%20Demo" class="inline-flex items-center justify-center px-6 py-3 contact-button animate-glow">
+                    <i data-feather="zap"></i> Request a Demo
+                </a>
+                <a href="https://linkedin.com/in/justin-s-5106b41a4" target="_blank" class="inline-flex items-center justify-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow hover:bg-blue-700">
+                    <i data-feather="linkedin" class="mr-2"></i> LinkedIn
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-zinc-900/50 py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center text-gray-400">
+                    <p>&copy;     AccessVector™ is a registered trademark of AccessVector Inc. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+    </script>
+  <script>
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "q374igllhp");
+  </script>
+</body>
+</html>
+

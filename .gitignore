@@ -1,0 +1,17 @@
+# Local Claude Code config and docs
+.claude/
+CLAUDE.md
+
+# Timestamped site snapshots
+backup_*/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log

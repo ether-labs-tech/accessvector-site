@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AccessVector - Customer Portal Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <!-- Tailwind CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+  <!-- Panzoom Library -->
+  <script src="https://unpkg.com/@panzoom/panzoom/dist/panzoom.min.js"></script>
+  <!-- Custom Styles -->
+  <link href="styles.css" rel="stylesheet">
+
+  <style>
+    /* Global Layout */
+    body {
+      padding-top: 30px; /* reduced top padding */
+    }
+    #mainContent {
+      min-height: calc(100vh - 80px);
+    }
+    header .max-w-7xl {
+      white-space: nowrap;
+    }
+    /* Navigation Links */
+    .nav-link {
+      color: rgb(209, 213, 219);
+      transition: color 0.3s ease;
+      padding: 0.5rem 1rem;
+      text-decoration: none;
+    }
+    .nav-link:hover {
+      color: var(--primary-red);
+    }
+    /* Profile Dropdown */
+    .profile-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      background-color: #1f2937;
+      min-width: 150px;
+      border: 1px solid rgba(239,68,68,0.2);
+      border-radius: 0.5rem;
+      z-index: 100;
+    }
+    .dropdown-menu a {
+      color: white;
+      padding: 0.5rem 1rem;
+      display: block;
+      text-decoration: none;
+    }
+    .dropdown-menu a:hover {
+      background-color: rgba(239,68,68,0.2);
+    }
+    /* Chat Widget */
+    #chatButton {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #1f2937;
+      border: 1px solid rgba(239,68,68,0.2);
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 50;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(6,182,212,0.7); }
+      70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(6,182,212,0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(6,182,212,0); }
+    }
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+    /* Chat Widget (default size increased) */
+    #chatWidget {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #1f2937;
+      border: 1px solid rgba(239,68,68,0.2);
+      border-radius: 0.5rem;
+      width: 400px;        /* Increased width */
+      height: 500px;       /* Default height added */
+      max-height: 800px;   /* Maximum height remains */
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      overflow: auto;
+    }
+    /* Custom resize handle at top left for chat widget */
+    #chatResizeHandle {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 16px;
+      height: 16px;
+      cursor: nwse-resize;
+      background: transparent;
+    }
+    #chatWidget.expanded {
+      display: flex;
+    }
+    #chatHeader {
+      background-color: #111827;
+      padding: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(239,68,68,0.2);
+    }
+    #chatContent {
+      flex: 1;
+      padding: 0.5rem;
+      overflow-y: auto;
+    }
+    #chatInputContainer {
+      padding: 0.5rem;
+      border-top: 1px solid rgba(239,68,68,0.2);
+    }
+    /* Modal */
+    .modal-content {
+      position: relative;
+      background-color: #1f2937;
+      border: 1px solid rgba(239,68,68,0.2);
+      border-radius: 0.5rem;
+      padding: 1.5rem;
+      max-width: 600px;
+      width: 100%;
+    }
+    .modal-close {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: transparent;
+      border: none;
+      color: #9ca3af;
+      cursor: pointer;
+      font-size: 1.25rem;
+    }
+    .modal-close:hover {
+      color: white;
+    }
+    .modal-buttons {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .modal-buttons button {
+      flex: 1;
+    }
+    /* Download Popup (Toast) */
+    #downloadPopup {
+      position: fixed;
+      top: 100px; /* repositioned below the header */
+      right: 20px;
+      background-color: #1f2937;
+      color: white;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+      z-index: 100;
+      display: none;
+      width: 300px;
+    }
+    #downloadPopup .progress-bar {
+      background-color: #374151;
+      border-radius: 0.25rem;
+      overflow: hidden;
+      margin-top: 0.5rem;
+      height: 8px;
+    }
+    #downloadPopup .progress-bar-inner {
+      height: 8px;
+      background: linear-gradient(90deg, #ef4444, #06b6d4);
+      width: 0%;
+      transition: width 0.15s ease;
+    }
+    /* Network Map Styles */
+    #networkContainer {
+      position: relative;
+      width: 1000px; /* increased width */
+      height: 600px;
+      margin: 0 auto;
+      background-color: #2c2c2c;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.7);
+      overflow: hidden;
+    }
+    /* Highlight glow for interactive mode */
+    #networkContainer.interactive-mode {
+      box-shadow: 0 0 10px 3px rgba(6,182,212,0.8);
+    }
+    /* The inner container to be panned/zoomed.
+       Reverted to original positioning so drawing coordinates remain valid. */
+    #panzoomContainer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1000px;
+      height: 600px;
+      transform-origin: 0 0;
+      /* Initially disable pointer events so interaction isn’t enabled by default */
+      pointer-events: auto;
+    }
+    /* SVG Layer for Topology */
+    #linkLayer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+    /* Node Bubble Styling */
+    .node-box {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      background: #fff;
+      border: 4px solid #ccc;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      z-index: 2;
+    }
+    .node-box:hover {
+      transform: scale(1.05);
+    }
+    .node-box i {
+      font-size: 28px;
+      margin-bottom: 4px;
+    }
+    .node-label {
+      font-size: 10px;
+      text-align: center;
+      line-height: 1.2;
+      color: #333;
+    }
+    /* Tooltip styling for network map */
+    .tooltip {
+      position: absolute;
+      padding: 10px 14px;
+      background: rgba(0,0,0,0.9);
+      color: #fff;
+      border-radius: 6px;
+      font-size: 13px;
+      pointer-events: none;
+      display: none;
+      z-index: 1000;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    .active-scan {
+      position: relative;
+      animation: pulseNode 2s infinite ease-in-out;
+      box-shadow: 0 0 15px 5px rgba(6, 182, 212, 0.8);
+
+    }
+    @keyframes pulseNode {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .active-scan::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      width: calc(100% + 9px);
+      height: calc(100% + 9px);
+      border-radius: 50%;
+      background: radial-gradient(circle, transparent 100%, #06B6D4 100%);
+      filter: blur(1px);
+      z-index: -2;
+    }
+    .active-scan::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      width: calc(100% + 9px);
+      height: calc(100% + 9px);
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #EF4444 0%, #EF4444 40%, #06B6D4 50%, #06B6D4 90%, #EF4444 100%);
+      animation: rotate 2s linear infinite;
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), black calc(100% - 3px));
+              mask: radial-gradient(farthest-side, transparent calc(100% - 3px), black calc(100% - 3px));
+    }
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    /* Visual cue for map interaction */
+    .map-cue {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      z-index: 20;
+    }
+    /* Reset Map Button */
+    #resetMap {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(55, 65, 81, 0.8);
+      color: white;
+      padding: 5px 10px;
+      border: none;
+      border-radius: 5px;
+      z-index: 20;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    /* Finding Cards (updated for clickable look) */
+    .finding-card {
+      background-color: #1f2937;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      border: 1px solid #444;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .finding-card:hover {
+      transform: scale(1.02);
+      border-color: #06b6d4;
+    }
+    .finding-card p {
+      margin: 0;
+    }
+    /* Fix for content under header */
+    .content-wrapper {
+      position: relative;
+      z-index: 10;
+    }
+    /* Updated Demo Popup Overlay for Tutorial */
+    #demoPopup {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(0, 0, 0, 0.85);
+    }
+    /* Tutorial Popup (positioned by script) */
+    .tutorial-popup {
+      position: fixed;
+      background-color: #1f2937;
+      padding: 20px;
+      border-radius: 8px;
+      width: 300px;
+      color: #d1d5db;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.8);
+      z-index: 2100;
+    }
+.tutorial-popup button {
+  background-color: #06b6d4; /* Cyan fill */
+  color: white;
+  border: none;
+  border-radius: 8px; /* Rounded edges */
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.tutorial-popup button:hover {
+  background-color: #0ea5e9;
+}
+    /* Highlight for tutorial – ensure it sits above the overlay container */
+    .tutorial-highlight {
+      position: absolute;
+      border: 3px solid #06b6d4;
+      box-sizing: border-box;
+      pointer-events: none;
+      z-index: 2101;
+    }
+  </style>
+</head>
+<body class="bg-black text-white">
+  <!-- Particle Effect Elements (from founder page) -->
+  <div class="background-wrapper"></div>
+  <canvas id="particleCanvas" class="particle-field"></canvas>
+  <div class="bg-gradient"></div>
+
+  <!-- Updated Demo Popup Overlay for Tutorial -->
+  <div id="demoPopup">
+    <div class="bg-gray-800 p-6 rounded shadow max-w-md text-center">
+      <h2 class="text-2xl font-bold mb-4 gradient-text">Welcome to AccessVector Demo</h2>
+      <p class="text-gray-300 mb-6">
+        We’ve prepared a quick tour to show you around the portal. Click “Start Tutorial” to begin.
+      </p>
+      <button onclick="startTutorial()"
+         style="background-color: #06b6d4; color: white; border: 1px solid #06b6d4; padding: 0.5rem 1rem; border-radius: 0.375rem; cursor: pointer; transition: background-color 0.3s ease;"
+        onmouseover="this.style.backgroundColor='#0891b2'"
+        onmouseout="this.style.backgroundColor='#06b6d4'">
+        Start Tutorial
+      </button>
+      <button onclick="skipTutorial()" class="bg-gray-600 hover:bg-gray-500 text-white border border-gray-600 px-6 py-2 rounded focus:outline-none">
+        Skip
+      </button>
+    </div>
+  </div>
+
+  <!-- Header with solid background -->
+  <header class="bg-black fixed top-0 left-0 right-0 z-50 border-b border-red-900/20">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <!-- Logo wrapped in link to index.html -->
+        <a href="index.html"><img src="/av.svg" alt="AccessVector Logo" class="h-8"></a>
+        <span class="text-2xl font-bold gradient-text">Customer Portal | AccessVector</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="#" onclick="loadSection('dashboard')" class="nav-link">Dashboard</a>
+        <a href="#" onclick="loadSection('vulnerabilities')" class="nav-link">Vulnerability Tracker</a>
+        <a href="#" onclick="loadSection('documents')" class="nav-link">Documents</a>
+        <button onclick="loadSection('schedule')" class="bg-cyan-500 hover:bg-cyan-600 text-white border border-[#06b6d4] px-4 py-2 rounded focus:outline-none">Schedule a Test</button>
+        <div class="profile-dropdown">
+          <button onclick="toggleProfileDropdown()" class="flex items-center space-x-2 focus:outline-none">
+            <img src="/demo_user.png" alt="Profile" class="h-8 w-8 rounded-full object-cover">
+            <span>demo_user</span>
+          </button>
+          <div id="profileDropdown" class="dropdown-menu">
+            <!-- Modified link to trigger simulated download and close the dropdown -->
+            <a href="#" onclick="downloadAgentInstaller(); return false;">Download Agent Installer</a>
+            <a href="#" onclick="loadSection('settings')">Profile</a>
+            <a href="#" onclick="loadSection('settings')">User Management</a>
+            <a href="#">Settings</a>
+            <a href="index.html">Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content Wrapper (to ensure content stays above background elements) -->
+  <div class="content-wrapper">
+    <!-- Main Content Area -->
+    <main id="mainContent" class="max-w-7xl mx-auto p-8"></main>
+
+    <!-- Collapsed Chat Button (Pulsing when minimized) -->
+    <div id="chatButton" class="pulse" onclick="toggleChat()">
+      <i data-feather="message-circle" class="h-6 w-6 text-white"></i>
+    </div>
+
+    <!-- Expanded Chat Widget with custom resize handle -->
+    <div id="chatWidget">
+      <div id="chatResizeHandle"></div>
+      <div id="chatHeader" class="flex justify-between items-center">
+        <h4 class="font-bold gradient-text">AI Chatbot (AV)</h4>
+        <button onclick="toggleChat()" class="text-gray-400 focus:outline-none">
+          <i data-feather="x"></i>
+        </button>
+      </div>
+      <div id="chatContent" class="p-2 flex-1 overflow-y-auto">
+        <p class="text-gray-300">
+          <strong class="gradient-text">AV:</strong> Welcome to AccessVector's AI Chatbot. I’m here to help you understand your security reports, resolve any interface issues, and guide you through implementing recommended fix actions. How can I assist you today?
+        </p>
+      </div>
+      <div id="chatInputContainer" class="p-2">
+        <input type="text" id="chatInput" class="w-full p-2 rounded bg-gray-800 text-white" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendMessage()">
+      </div>
+    </div>
+
+    <!-- Modal for Finding Details -->
+    <div id="modalOverlay" class="fixed inset-0 bg-black/50 flex items-center justify-center hidden z-50">
+      <div class="modal-content">
+        <button onclick="closeModal()" class="modal-close">
+          <i data-feather="x"></i>
+        </button>
+        <h3 id="modalTitle" class="text-2xl font-bold mb-4 gradient-text"></h3>
+        <p id="modalMessage" class="text-gray-300 mb-4"></p>
+        <div class="modal-buttons">
+          <button id="stepsButton" onclick="downloadPdf()" class="contact-button flex items-center justify-center">
+            <i data-feather="tool" class="mr-2"></i> Steps to Fix
+          </button>
+          <button id="modalAssistanceButton" onclick="assistFinding()" class="contact-button flex items-center justify-center">
+            <i data-feather="message-square" class="mr-2"></i> AI Assistance
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated Download Popup (Toast) -->
+    <div id="downloadPopup">
+      <!-- Content of this popup will be generated by simulateDownload() -->
+    </div>
+  </div>
+
+  <!-- Tooltip for network map -->
+  <div id="tooltip" class="tooltip"></div>
+
+  <!-- Scripts -->
+  <script>
+    var dashboardTimerInterval;
+    function formatTime(seconds) {
+      var hrs = Math.floor(seconds / 3600);
+      var mins = Math.floor((seconds % 3600) / 60);
+      var secs = seconds % 60;
+      return (hrs < 10 ? "0" + hrs : hrs) + ":" +
+             (mins < 10 ? "0" + mins : mins) + ":" +
+             (secs < 10 ? "0" + secs : secs);
+    }
+    function refreshIcons() { feather.replace(); }
+    
+    // Global variables for panzoom interactive mode
+    var interactiveMode = false;
+    var disableTimer = null;
+    var panzoomInstance = null;
+    
+    // Initialize Network Map (non-interactive by default)
+    function initializeNetworkMap() {
+      const nodes = [
+        { id: 1, type: 'router', hostname: 'RTR-CORE', ip: '192.168.1.1', status: "Not Assessed", accounts: "admin, netops", x: 400, y: 80 },
+        { id: 2, type: 'ftp', hostname: 'FTP-SVR-01', ip: '192.168.1.45', status: "Assessed: Critical Vulnerability", accounts: "ftp_admin", x: 500, y: 150 },
+        { id: 3, type: 'file_server', hostname: 'FS-SHARE', ip: '192.168.1.10', status: "Scanning in Progress", accounts: "filesrv", active: true, x: 300, y: 250 },
+        { id: 4, type: 'user', hostname: 'USR-WKS-01', ip: '192.168.1.60', status: "Assessed: No Vulnerabilities", accounts: "jdoe, user", x: 150, y: 350 },
+        { id: 5, type: 'user', hostname: 'USR-WKS-02', ip: '192.168.1.102', status: "Not Assessed", accounts: "asmith, user", x: 250, y: 400 },
+        { id: 6, type: 'user', hostname: 'USR-WKS-03', ip: '192.168.1.103', status: "Not Assessed", accounts: "bjones, user", x: 350, y: 450 },
+        { id: 7, type: 'user', hostname: 'USR-WKS-04', ip: '192.168.1.104', status: "Not Assessed", accounts: "mmiller, user", x: 450, y: 450 },
+        { id: 8, type: 'user', hostname: 'USR-WKS-05', ip: '192.168.1.105', status: "Assessed: No Vulnerabilities", accounts: "tjohnson, user", x: 550, y: 400 },
+        { id: 9, type: 'server', hostname: 'SRV-DB01', ip: '192.168.1.11', status: "Assessed: No Vulnerabilities", accounts: "dbadmin", x: 100, y: 220 },
+        { id: 10, type: 'server', hostname: 'SRV-APP01', ip: '192.168.1.12', status: "Not Assessed", accounts: "appadmin", x: 650, y: 220 },
+        { id: 11, type: 'access_point', hostname: 'AP-WIRELESS', ip: '192.168.1.3', status: "Not Assessed", accounts: "wireless", x: 400, y: 350 },
+        { id: 12, type: 'printer', hostname: 'PRN-OFFICE', ip: '192.168.1.50', status: "Assessed: Medium Risk Finding", accounts: "printservice", x: 50, y: 500 },
+        { id: 13, type: 'backup', hostname: 'BK-SERVER', ip: '192.168.1.20', status: "Not Assessed", accounts: "backup", x: 750, y: 500 }
+      ];
+      const links = [
+        { source: 1, target: 2 },
+        { source: 1, target: 11 },
+        { source: 2, target: 3 },
+        { source: 3, target: 9 },
+        { source: 3, target: 10 },
+        { source: 1, target: 13 },
+        { source: 11, target: 4 },
+        { source: 11, target: 5 },
+        { source: 11, target: 6 },
+        { source: 11, target: 7 },
+        { source: 11, target: 8 },
+        { source: 4, target: 12 },
+        { source: 9, target: 1 },
+        { source: 3, target: 1 }
+      ];
+      
+      // Compute offsets to center the network topology within the 1000x600 container.
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      nodes.forEach(node => {
+        if (node.x < minX) minX = node.x;
+        if (node.x > maxX) maxX = node.x;
+        if (node.y < minY) minY = node.y;
+        if (node.y > maxY) maxY = node.y;
+      });
+      const centerX = (minX + maxX) / 2;
+      const centerY = (minY + maxY) / 2;
+      const containerCenterX = 1000 / 2;
+      const containerCenterY = 600 / 2;
+      const offsetX = containerCenterX - centerX;
+      const offsetY = containerCenterY - centerY;
+      
+      const panzoomContainer = document.getElementById("panzoomContainer");
+      const linkLayer = document.getElementById("linkLayer");
+      
+      // Clear previous SVG lines
+      linkLayer.innerHTML = "";
+      
+      // Draw links as dashed SVG lines using the computed offsets
+      links.forEach(link => {
+        const sourceNode = nodes.find(n => n.id === link.source);
+        const targetNode = nodes.find(n => n.id === link.target);
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", sourceNode.x + offsetX);
+        line.setAttribute("y1", sourceNode.y + offsetY);
+        line.setAttribute("x2", targetNode.x + offsetX);
+        line.setAttribute("y2", targetNode.y + offsetY);
+        line.setAttribute("stroke", "#444");
+        line.setAttribute("stroke-width", "2");
+        line.setAttribute("stroke-dasharray", "5,5");
+        linkLayer.appendChild(line);
+      });
+      
+      // Remove previously drawn node boxes (preserving the SVG)
+      const existingNodes = panzoomContainer.querySelectorAll('.node-box');
+      existingNodes.forEach(nodeEl => nodeEl.remove());
+      
+      // Create node boxes with absolute positioning using the computed offsets
+      const boxOffset = 40;
+      nodes.forEach(node => {
+        const nodeDiv = document.createElement("div");
+        nodeDiv.className = "node-box";
+        nodeDiv.style.left = (node.x - boxOffset + offsetX) + "px";
+        nodeDiv.style.top = (node.y - boxOffset + offsetY) + "px";
+        if (node.active) {
+          nodeDiv.classList.add("active-scan");
+        } else if (node.status.includes("No Vulnerabilities")) {
+          nodeDiv.style.border = "2px solid #28a745";
+          nodeDiv.style.boxShadow = "0 0 12px 2px rgba(40,167,69,0.5)";
+        } else if (node.status.includes("Medium Risk")) {
+          nodeDiv.style.border = "3px solid #ffc107";
+          nodeDiv.style.boxShadow = "0 0 12px 2px rgba(255,193,7,0.7)";
+        } else if (node.status.includes("Critical")) {
+          nodeDiv.style.border = "3px solid #ef4444";
+          nodeDiv.style.boxShadow = "0 0 19px 2px rgba(239,68,68,0.7)";
+        } else {
+          nodeDiv.style.border = "2px solid #ccc";
+          nodeDiv.style.boxShadow = "0 0 6px rgba(0,0,0,0.3)";
+        }
+        const hostnameHTML = node.status.includes("Critical")
+          ? `<span style="color: #ef4444; font-weight: bold;">${node.hostname}</span>`
+          : node.hostname;
+        nodeDiv.innerHTML = `
+          <i data-feather="${
+            (function(type){
+              switch(type){
+                case 'router': return 'cpu';
+                case 'ftp': return 'upload';
+                case 'file_server': return 'server';
+                case 'user': return 'user';
+                case 'server': return 'database';
+                case 'access_point': return 'wifi';
+                case 'printer': return 'printer';
+                case 'backup': return 'hard-drive';
+                default: return 'help-circle';
+              }
+            })(node.type)
+          }" style="color: #333;"></i>
+          <div class="node-label">
+            ${hostnameHTML}<br>${node.ip}
+          </div>`;
+        nodeDiv.addEventListener("mouseover", () => {
+          const tooltip = document.getElementById("tooltip");
+          tooltip.innerHTML = `<strong>${node.hostname}</strong><br>Type: ${node.type.toUpperCase()}<br>Status: ${node.status}<br>Accounts: ${node.accounts}`;
+          tooltip.style.display = "block";
+        });
+        nodeDiv.addEventListener("mousemove", (e) => {
+          const tooltip = document.getElementById("tooltip");
+          tooltip.style.left = e.pageX + 10 + "px";
+          tooltip.style.top = e.pageY + 10 + "px";
+        });
+        nodeDiv.addEventListener("mouseout", () => {
+          document.getElementById("tooltip").style.display = "none";
+        });
+        panzoomContainer.appendChild(nodeDiv);
+      });
+      
+      // Set up interactive mode for the network map
+      const networkContainer = document.getElementById("networkContainer");
+      const mapCue = document.getElementById("mapCue");
+      
+      // Set initial overlay text
+      mapCue.innerText = "Click to interact";
+      
+      // Add click event to enable interactive mode if not already active.
+      // (Clicking on the reset button will not re-enable interactive mode.)
+      networkContainer.addEventListener("click", function(e) {
+        if(e.target.closest('#resetMap')) {
+          return;
+        }
+        if (!interactiveMode) {
+          enableInteractiveMode();
+        }
+      });
+      
+      // Mouse leave to disable interactive mode after 2 seconds
+      networkContainer.addEventListener("mouseleave", function() {
+        disableTimer = setTimeout(function(){
+          disableInteractiveMode();
+        }, 2000);
+      });
+      
+      // Cancel disable timer on mouse enter
+      networkContainer.addEventListener("mouseenter", function() {
+        if(disableTimer) {
+          clearTimeout(disableTimer);
+          disableTimer = null;
+        }
+      });
+      
+      refreshIcons();
+    }
+    
+    function enableInteractiveMode() {
+      interactiveMode = true;
+      const networkContainer = document.getElementById("networkContainer");
+      const mapCue = document.getElementById("mapCue");
+      mapCue.innerText = "Drag to pan, scroll to zoom";
+      networkContainer.classList.add("interactive-mode");
+      const panzoomContainer = document.getElementById("panzoomContainer");
+      // Re-enable pointer events so the map responds to user interactions.
+      panzoomContainer.style.pointerEvents = "auto";
+      if(!panzoomInstance) {
+        panzoomInstance = Panzoom(panzoomContainer, {
+          maxScale: 5,
+          minScale: 0.5,
+          step: 0.3
+        });
+        networkContainer.addEventListener("wheel", panzoomInstance.zoomWithWheel);
+      } else {
+        networkContainer.addEventListener("wheel", panzoomInstance.zoomWithWheel);
+      }
+    }
+    
+    function disableInteractiveMode() {
+      interactiveMode = false;
+      const networkContainer = document.getElementById("networkContainer");
+      const mapCue = document.getElementById("mapCue");
+      mapCue.innerText = "Click to interact";
+      networkContainer.classList.remove("interactive-mode");
+      //const panzoomContainer = document.getElementById("panzoomContainer");
+      // Disable pointer events so dragging/zooming stops but preserve current transform.
+     // panzoomContainer.style.pointerEvents = "none";
+      if(panzoomInstance) {
+        networkContainer.removeEventListener("wheel", panzoomInstance.zoomWithWheel);
+      }
+    }
+    
+    // Shared function to simulate bot response with "thinking..." and word-by-word typing
+    function simulateBotResponse(responseText) {
+      const chatContent = document.getElementById('chatContent');
+      const botMessage = document.createElement('p');
+      botMessage.className = "mt-2";
+      botMessage.innerHTML = "<strong class='gradient-text'>AV:</strong> ";
+      const responseSpan = document.createElement('span');
+      responseSpan.className = "text-gray-500 italic";
+      responseSpan.innerText = "thinking...";
+      botMessage.appendChild(responseSpan);
+      chatContent.appendChild(botMessage);
+      chatContent.scrollTop = chatContent.scrollHeight;
+      
+      setTimeout(() => {
+        responseSpan.className = "text-white";
+        responseSpan.innerText = "";
+        const words = responseText.split(" ");
+        let index = 0;
+        const interval = setInterval(() => {
+          if (index < words.length) {
+            responseSpan.innerText += (index === 0 ? "" : " ") + words[index];
+            index++;
+            chatContent.scrollTop = chatContent.scrollHeight;
+          } else {
+            clearInterval(interval);
+          }
+        }, 150);
+      }, 2000);
+    }
+    
+    // Function to load different sections of the portal
+    function loadSection(section) {
+      if (section !== 'dashboard' && dashboardTimerInterval) {
+        clearInterval(dashboardTimerInterval);
+      }
+      const mainContent = document.getElementById("mainContent");
+      switch (section) {
+        case 'dashboard':
+          mainContent.innerHTML = `
+            <!-- Active Test Card with Integrated Network Map -->
+            <div class="mb-8">
+              <h3 class="text-2xl font-bold gradient-text mb-4">Active Test: Network PenTest</h3>
+              <div class="bg-gray-800 p-4 rounded shadow">
+                <div class="flex justify-between items-center">
+                  <p class="text-gray-300">Test Duration: <span id="timer" class="font-bold">00:15:32</span></p>
+                  <p class="text-gray-300">5 IPs completed of <span class="font-bold">13</span> found</p>
+                </div>
+                <!-- Integrated Network Map -->
+                <div class="my-4">
+                  <div id="networkContainer">
+                    <div id="panzoomContainer">
+                      <svg id="linkLayer" width="1000" height="600"></svg>
+                    </div>
+                    <div id="mapCue" class="map-cue">Click to interact</div>
+                    <button id="resetMap"><i data-feather="crosshair"></i></button>
+                  </div>
+                </div>
+                <!-- Findings -->
+                <div class="mt-4">
+                  <h4 class="font-bold text-xl gradient-text mb-2">Findings:</h4>
+                  <div class="space-y-3">
+                    <div class="finding-card" onclick="showFindingDetail('Critical: Vulnerable FTP Server', 'A vulnerable FTP server was detected on host 192.168.1.45 running vsftpd 2.3.4. An exploitation attempt was made but failed. Recommendation: Update to the latest version, disable anonymous access, and review firewall rules.')">
+                      <p class="text-red-400 font-bold">Critical: Vulnerable FTP Server on <span class="font-mono">192.168.1.45</span></p>
+                    </div>
+                    <div class="finding-card" onclick="showFindingDetail('Medium: Outdated SSL Certificate', 'The SSL certificate on host 192.168.1.50 is outdated and may pose security risks. Recommendation: Renew and update the certificate.')">
+                      <p class="text-yellow-400 font-bold">Medium: Outdated SSL Certificate on <span class="font-mono">192.168.1.50</span></p>
+                    </div>
+                    <div class="finding-card" onclick="showFindingDetail('Low: Server Banner Disclosure', 'Server banner disclosure was detected on host 192.168.1.60. This information could aid attackers. Recommendation: Configure the server to hide banner details.')">
+                      <p class="text-green-400 font-bold">Low: Banner Disclosure on <span class="font-mono">192.168.1.60</span></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Active Agents Section -->
+            <div class="mb-8">
+              <h3 class="text-2xl font-bold gradient-text mb-4">Active Agents</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-gray-800 p-4 rounded shadow flex items-center">
+                  <span class="w-3 h-3 bg-yellow-500 rounded-full mr-2 inline-block"></span>
+                  <div>
+                    <p class="font-bold">agent1.local</p>
+                    <p class="text-gray-300 text-sm">192.168.0.101</p>
+                    <p class="text-gray-300 text-xs">Busy: Running Scan</p>
+                  </div>
+                </div>
+                <div class="bg-gray-800 p-4 rounded shadow flex items-center">
+                  <span class="w-3 h-3 bg-green-500 rounded-full mr-2 inline-block"></span>
+                  <div>
+                    <p class="font-bold">agent2.local</p>
+                    <p class="text-gray-300 text-sm">192.168.0.102</p>
+                    <p class="text-gray-300 text-xs">Available</p>
+                  </div>
+                </div>
+                <div class="bg-gray-800 p-4 rounded shadow flex items-center">
+                  <span class="w-3 h-3 bg-red-500 rounded-full mr-2 inline-block"></span>
+                  <div>
+                    <p class="font-bold">agent3.local</p>
+                    <p class="text-gray-300 text-sm">192.168.0.103</p>
+                    <p class="text-gray-300 text-xs">Offline since 2025-01-01</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Recent Activity Section -->
+            <div class="mt-8">
+              <h3 class="text-2xl font-bold gradient-text">Recent Activity</h3>
+              <ul class="mt-4 space-y-2">
+                <li class="bg-gray-800 p-3 rounded flex items-center justify-between">
+                  <span>Web App Pen Test for "MyApp" was completed on 2025-01-01 at 14:35</span>
+                  <button onclick="loadSection('documents')" class="text-gray-300 hover:text-white">
+                    <i data-feather="file-text" class="h-5 w-5"></i>
+                  </button>
+                </li>
+                <li class="bg-gray-800 p-3 rounded flex items-center justify-between">
+                  <span>New agent "agent3.local" deployed on 2025-04-10 at 09:00</span>
+                  <button onclick="loadSection('agents')" class="text-gray-300 hover:text-white">
+                    <i data-feather="user-plus" class="h-5 w-5"></i>
+                  </button>
+                </li>
+                <li class="bg-gray-800 p-3 rounded flex items-center justify-between">
+                  <span>Scheduled "External Test" for 2025-04-15 at 11:00</span>
+                  <button onclick="loadSection('schedule')" class="text-gray-300 hover:text-white">
+                    <i data-feather="calendar" class="h-5 w-5"></i>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          `;
+          var currentTime = 932;
+          dashboardTimerInterval = setInterval(function(){
+            currentTime++;
+            document.getElementById("timer").innerText = formatTime(currentTime);
+          }, 1000);
+          setTimeout(initializeNetworkMap, 100);
+          document.getElementById("resetMap").addEventListener("click", function(e) {
+            e.stopPropagation();
+            if(panzoomInstance) {
+              panzoomInstance.reset();
+            }
+          });
+          break;
+        case 'schedule':
+          mainContent.innerHTML = `
+            <h2 class="text-3xl font-bold gradient-text mb-4">Schedule a Test</h2>
+            <form id="scheduleForm" class="bg-gray-800 p-6 rounded shadow max-w-lg">
+              <div id="dateTimeContainer" class="mb-4">
+                <label for="testDate" class="block mb-2">Scheduled Date</label>
+                <div class="flex items-center">
+                  <input type="date" id="testDate" class="w-full p-2 bg-gray-700 rounded" required>
+                  <button type="button" id="nowButton" onclick="toggleScheduleNow()" class="ml-4 contact-button h-10">NOW</button>
+                </div>
+              </div>
+              <div class="mb-4" id="timeContainer">
+                <label for="testTime" class="block mb-2">Scheduled Time</label>
+                <input type="time" id="testTime" class="w-full p-2 bg-gray-700 rounded" required>
+              </div>
+              <div class="mb-4">
+                <p class="block mb-2 font-bold">Scan Type:</p>
+                <label class="inline-flex items-center mr-4">
+                  <input type="radio" class="form-radio" name="scanType" value="internal" checked onchange="toggleScanType()"> 
+                  <span class="ml-2">Internal Test</span>
+                </label>
+                <label class="inline-flex items-center">
+                  <input type="radio" class="form-radio" name="scanType" value="external" onchange="toggleScanType()"> 
+                  <span class="ml-2">External Test</span>
+                </label>
+              </div>
+              <div id="internalOptions" class="mb-4">
+                <label class="inline-flex items-center">
+                  <input type="checkbox" id="internalEasy" class="form-checkbox" onchange="toggleInternalOptions()"> 
+                  <span class="ml-2">Test my current internal network (Easy Mode)</span>
+                </label>
+                <div id="internalAdvanced" class="mt-2" style="display: block;">
+                  <label for="internalIPs" class="block mb-2">Enter Internal IP Addresses or Ranges:</label>
+                  <input type="text" id="internalIPs" class="w-full p-2 bg-gray-700 rounded target-input" placeholder="e.g., 192.168.0.0/24 (use private ranges)">
+                </div>
+                <div id="agentSelection" class="mt-4">
+                  <p class="block mb-2 font-bold">Select Agent(s):</p>
+                  <label class="inline-flex items-center mr-4">
+                    <input type="checkbox" class="form-checkbox" name="agent" value="agent1" disabled>
+                    <span class="ml-2 flex items-center">
+                      <span class="w-3 h-3 bg-yellow-500 rounded-full mr-1 inline-block"></span>
+                      agent1.local (192.168.0.101)
+                    </span>
+                  </label>
+                  <label class="inline-flex items-center mr-4">
+                    <input type="checkbox" class="form-checkbox" name="agent" value="agent2" checked>
+                    <span class="ml-2 flex items-center">
+                      <span class="w-3 h-3 bg-green-500 rounded-full mr-1 inline-block"></span>
+                      agent2.local (192.168.0.102)
+                    </span>
+                  </label>
+                  <label class="inline-flex items-center">
+                    <input type="checkbox" class="form-checkbox" name="agent" value="agent3" disabled>
+                    <span class="ml-2 flex items-center">
+                      <span class="w-3 h-3 bg-gray-500 rounded-full mr-1 inline-block"></span>
+                      agent3.local (192.168.0.103)
+                    </span>
+                  </label>
+                </div>
+              </div>
+              <div id="externalOptions" class="mb-4 hidden">
+                <p class="block mb-2 font-bold">External Scan Options:</p>
+                <label class="inline-flex items-center mr-4">
+                  <input type="radio" class="form-radio" name="externalMode" value="easy" onchange="toggleExternalOptions()"> 
+                  <span class="ml-2">Test my current public IP (Easy Mode)</span>
+                </label>
+                <label class="inline-flex items-center">
+                  <input type="radio" class="form-radio" name="externalMode" value="advanced" checked onchange="toggleExternalOptions()"> 
+                  <span class="ml-2">Enter domains/IPs (Advanced Mode)</span>
+                </label>
+                <div id="externalAdvanced" class="mt-2">
+                  <label for="externalTargets" class="block mb-2">Enter Domains or External IP Addresses:</label>
+                  <input type="text" id="externalTargets" class="w-full p-2 bg-gray-700 rounded target-input" placeholder="e.g., example.com, 203.0.113.0">
+                </div>
+              </div>
+              <button type="button" id="scheduleButton" onclick="simulateScheduling()" class="contact-button">Schedule Test</button>
+            </form>
+          `;
+          break;
+        case 'vulnerabilities':
+          mainContent.innerHTML = `
+            <h2 class="text-3xl font-bold gradient-text mb-4">Vulnerability Tracker</h2>
+            <div class="overflow-x-auto">
+              <table class="min-w-full bg-gray-800 rounded-lg overflow-hidden shadow">
+                <thead>
+                  <tr class="bg-gray-700 text-white">
+                    <th class="px-4 py-2 border-b border-gray-600 text-left">Vulnerability (CVE)</th>
+                    <th class="px-4 py-2 border-b border-gray-600 text-left">Previous Test<br><span class="text-sm text-gray-400">(2024-09-01)</span></th>
+                    <th class="px-4 py-2 border-b border-gray-600 text-left">Most Recent Test<br><span class="text-sm text-gray-400">(2025-01-15)</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="text-gray-300">
+                    <td class="px-4 py-2 border-b border-gray-600">SQL Injection (CVE-2021-1234)</td>
+                    <td class="px-4 py-2 border-b border-gray-600">
+                      <span class="bg-red-500 text-white px-2 py-1 rounded">Open</span>
+                    </td>
+                    <td class="px-4 py-2 border-b border-gray-600">
+                      <span class="bg-green-500 text-white px-2 py-1 rounded">Remediated</span>
+                    </td>
+                  </tr>
+                  <tr class="text-gray-300">
+                    <td class="px-4 py-2 border-b border-gray-600">Cross-Site Scripting (CVE-2022-2345)</td>
+                    <td class="px-4 py-2 border-b border-gray-600">
+                      <span class="bg-red-500 text-white px-2 py-1 rounded">Open</span>
+                    </td>
+                    <td class="px-4 py-2 border-b border-gray-600">
+                      <span class="bg-red-500 text-white px-2 py-1 rounded">Still Open</span>
+                    </td>
+                  </tr>
+                  <tr class="text-gray-300">
+                    <td class="px-4 py-2 border-b border-gray-600">Buffer Overflow (CVE-2020-4567)</td>
+                    <td class="px-4 py-2 border-b border-gray-600">
+                      <span class="bg-red-500 text-white px-2 py-1 rounded">Open</span>
+                    </td>
+                    <td class="px-4 py-2 border-b border-gray-600">
+                      <span class="bg-green-500 text-white px-2 py-1 rounded">Remediated</span>
+                    </td>
+                  </tr>
+                  <tr class="text-gray-300">
+                    <td class="px-4 py-2">New Vulnerability (CVE-2023-3456)</td>
+                    <td class="px-4 py-2">
+                      <span class="bg-gray-500 text-white px-2 py-1 rounded">Not Present</span>
+                    </td>
+                    <td class="px-4 py-2">
+                      <span class="bg-red-500 text-white px-2 py-1 rounded">Open</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          `;
+          break;
+        case 'documents':
+          mainContent.innerHTML = `
+            <h2 class="text-3xl font-bold gradient-text mb-4">Documents</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-gray-800 p-4 rounded shadow flex items-center justify-between">
+                <div>
+                  <p class="font-bold">Test Report - MyApp.pdf</p>
+                  <p class="text-gray-300 text-sm">Completed: 2025-01-01 14:35</p>
+                </div>
+                <button onclick="simulateDownload('Test Report - MyApp.pdf')" class="contact-button flex items-center justify-center">
+                  <i data-feather="download" class="mr-2"></i> Download
+                </button>
+              </div>
+              <div class="bg-gray-800 p-4 rounded shadow flex items-center justify-between">
+                <div>
+                  <p class="font-bold">Security Audit - MyApp.pdf</p>
+                  <p class="text-gray-300 text-sm">Completed: 2025-01-02 09:15</p>
+                </div>
+                <button onclick="simulateDownload('Security Audit - MyApp.pdf')" class="contact-button flex items-center justify-center">
+                  <i data-feather="download" class="mr-2"></i> Download
+                </button>
+              </div>
+              <div class="bg-gray-800 p-4 rounded shadow flex items-center justify-between">
+                <div>
+                  <p class="font-bold">Executive Summary.pdf</p>
+                  <p class="text-gray-300 text-sm">Completed: 2025-01-01 15:00</p>
+                </div>
+                <button onclick="simulateDownload('Executive Summary.pdf')" class="contact-button flex items-center justify-center">
+                  <i data-feather="download" class="mr-2"></i> Download
+                </button>
+              </div>
+              <div class="bg-gray-800 p-4 rounded shadow flex items-center justify-between">
+                <div>
+                  <p class="font-bold">Remediation Plan.pdf</p>
+                  <p class="text-gray-300 text-sm">Completed: 2025-01-01 16:30</p>
+                </div>
+                <button onclick="simulateDownload('Remediation Plan.pdf')" class="contact-button flex items-center justify-center">
+                  <i data-feather="download" class="mr-2"></i> Download
+                </button>
+              </div>
+              <div class="bg-gray-800 p-4 rounded shadow flex items-center justify-between">
+                <div>
+                  <p class="font-bold">Vulnerability Summary.pdf</p>
+                  <p class="text-gray-300 text-sm">Completed: 2025-01-02 10:00</p>
+                </div>
+                <button onclick="simulateDownload('Vulnerability Summary.pdf')" class="contact-button flex items-center justify-center">
+                  <i data-feather="download" class="mr-2"></i> Download
+                </button>
+              </div>
+            </div>
+          `;
+          break;
+        case 'settings':
+          mainContent.innerHTML = `
+            <h2 class="text-3xl font-bold gradient-text mb-4">Profile Settings</h2>
+            <div class="bg-gray-800 p-6 rounded shadow max-w-lg">
+              <form id="profileForm">
+                <div class="mb-4">
+                  <label for="username" class="block mb-2">Username</label>
+                  <input type="text" id="username" class="w-full p-2 bg-gray-700 rounded" value="demo_user" readonly>
+                </div>
+                <div class="mb-4">
+                  <label for="email" class="block mb-2">Email</label>
+                  <input type="email" id="email" class="w-full p-2 bg-gray-700 rounded" value="user@example.com" readonly>
+                </div>
+                <button type="button" onclick="simulateUpdateProfile()" class="contact-button">Update Profile (Demo)</button>
+              </form>
+            </div>
+          `;
+          break;
+      }
+      refreshIcons();
+    }
+    
+    // Load dashboard by default
+    document.addEventListener("DOMContentLoaded", function() {
+      loadSection('dashboard');
+    });
+    
+    // Modal and Chat functions
+    function showFindingDetail(title, detail) {
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalMessage').innerText = detail;
+      document.querySelector('.modal-buttons').style.display = 'flex';
+      document.getElementById('modalOverlay').classList.remove('hidden');
+    }
+    
+    // Modified assistFinding() to wait 1 sec before inserting the user query
+    function assistFinding() {
+      const title = document.getElementById('modalTitle').innerText;
+      const detail = document.getElementById('modalMessage').innerText;
+      const assistanceQuery = "Assistance needed for " + title + ": " + detail;
+      
+      closeModal();
+      
+      const chatWidget = document.getElementById('chatWidget');
+      if (!chatWidget.classList.contains('expanded')) {
+        chatWidget.classList.add('expanded');
+      }
+      
+      // Wait 1 second before inserting the pre-generated query
+      setTimeout(function() {
+        const chatContent = document.getElementById('chatContent');
+        const userMessage = document.createElement('p');
+        userMessage.className = "text-gray-300 mt-2";
+        userMessage.innerHTML = "<strong style='color: cyan;'>User:</strong> " + assistanceQuery;
+        chatContent.appendChild(userMessage);
+        chatContent.scrollTop = chatContent.scrollHeight;
+      
+        simulateBotResponse("I've reviewed the finding and I'm ready to assist you! Please let me know how I can help!");
+      }, 1000);
+    }
+    
+    function sendMessage() {
+      const chatInput = document.getElementById('chatInput');
+      const chatContent = document.getElementById('chatContent');
+      if (chatInput.value.trim() !== '') {
+        const userMessage = document.createElement('p');
+        userMessage.className = "text-gray-300 mt-2";
+        userMessage.innerHTML = "<strong style='color: cyan;'>User:</strong> " + chatInput.value;
+        chatContent.appendChild(userMessage);
+        chatInput.value = '';
+        simulateBotResponse("I'm not connected to an AI model currently—I'm just part of a demo. But once you're a customer, I'll be here to assist you!");
+      }
+    }
+    
+    function downloadPdf() {
+      simulateDownload("PDF");
+    }
+    
+    // Updated simulateDownload() to show a brief popup with a demo message for a longer period.
+    function simulateDownload(label) {
+      var downloadPopup = document.getElementById('downloadPopup');
+      // Reset and display the popup.
+      downloadPopup.style.display = 'block';
+      downloadPopup.style.opacity = "1";
+      // Set default content.
+      downloadPopup.innerHTML = "<div class='flex justify-between items-center mb-2'><span class='font-bold'>Downloading " + label + "...</span><button onclick='closeDownloadPopup()' class='text-gray-400 focus:outline-none'><i data-feather='x'></i></button></div><div class='progress-bar'><div class='progress-bar-inner'></div></div>";
+      refreshIcons();
+      var downloadProgress = downloadPopup.querySelector('.progress-bar-inner');
+      downloadProgress.style.width = '0%';
+      var progress = 0;
+      var interval = setInterval(function(){
+        progress += 5;
+        if(progress > 100) { progress = 100; }
+        downloadProgress.style.width = progress + '%';
+        if(progress >= 100) {
+          clearInterval(interval);
+          // After 3 seconds, replace the popup content with a demo message.
+          setTimeout(function(){
+            downloadPopup.innerHTML = "<div style='display: flex; align-items: center; justify-content: center; height: 100%; font-size: 16px;'> Just kidding its just a demo! </div>";
+            // Wait an additional 3 seconds before starting the fade-out transition.
+            setTimeout(function(){
+              // Fade out the popup over 1 second.
+              downloadPopup.style.transition = "opacity 1s";
+              downloadPopup.style.opacity = "0";
+              setTimeout(function(){
+                downloadPopup.style.display = 'none';
+                // Reset for next use.
+                downloadPopup.style.opacity = "1";
+                downloadPopup.style.transition = "";
+              }, 500);
+            }, 2500);
+          }, 1000);
+        }
+      }, 90);
+    }
+    
+    // New function to close the profile dropdown and trigger the installer download
+    function downloadAgentInstaller() {
+      document.getElementById('profileDropdown').style.display = 'none';
+      simulateDownload("Agent Installer");
+    }
+    
+    function simulateScheduling() {
+      showModal('Test Scheduled', 'Your test has been scheduled and will run as soon as possible.');
+    }
+    
+    function simulateUpdateProfile() {
+      showModal('Profile Updated', 'Your profile has been updated. (Demo simulation)');
+    }
+    
+    function showModal(title, message) {
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalMessage').innerText = message;
+      document.querySelector('.modal-buttons').style.display = 'none';
+      document.getElementById('modalOverlay').classList.remove('hidden');
+    }
+    
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.add('hidden');
+    }
+    
+    function closeDownloadPopup() {
+      document.getElementById('downloadPopup').style.display = 'none';
+    }
+    
+    function toggleProfileDropdown() {
+      const dropdown = document.getElementById('profileDropdown');
+      dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    }
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.profile-dropdown')) {
+        document.getElementById('profileDropdown').style.display = 'none';
+      }
+    });
+    
+    function toggleChat() {
+      const chatWidget = document.getElementById('chatWidget');
+      const chatButton = document.getElementById('chatButton');
+      if (chatWidget.classList.contains('expanded')) {
+        chatWidget.classList.remove('expanded');
+        chatButton.classList.add('pulse');
+      } else {
+        chatWidget.classList.add('expanded');
+        chatButton.classList.remove('pulse');
+      }
+    }
+    
+    function toggleScheduleNow() {
+      var nowButton = document.getElementById('nowButton');
+      var scheduleButton = document.getElementById('scheduleButton');
+      if (!document.getElementById('testDate').disabled) {
+        var now = new Date();
+        var year = now.getFullYear();
+        var month = ("0" + (now.getMonth() + 1)).slice(-2);
+        var day = ("0" + now.getDate()).slice(-2);
+        var hours = ("0" + now.getHours()).slice(-2);
+        var minutes = ("0" + now.getMinutes()).slice(-2);
+        document.getElementById('testDate').value = `${year}-${month}-${day}`;
+        document.getElementById('testTime').value = `${hours}:${minutes}`;
+        document.getElementById('testDate').disabled = true;
+        document.getElementById('testTime').disabled = true;
+        nowButton.innerText = 'Schedule Later';
+        scheduleButton.innerText = 'Begin Test';
+      } else {
+        document.getElementById('testDate').disabled = false;
+        document.getElementById('testTime').disabled = false;
+        document.getElementById('testDate').value = '';
+        document.getElementById('testTime').value = '';
+        nowButton.innerText = 'NOW';
+        scheduleButton.innerText = 'Schedule Test';
+      }
+    }
+    
+    function toggleScanType() {
+      var scanType = document.querySelector('input[name="scanType"]:checked').value;
+      var internalOptions = document.getElementById('internalOptions');
+      var externalOptions = document.getElementById('externalOptions');
+      if (scanType === 'internal') {
+        internalOptions.style.display = 'block';
+        externalOptions.style.display = 'none';
+      } else {
+        internalOptions.style.display = 'none';
+        externalOptions.style.display = 'block';
+      }
+    }
+    
+    function toggleInternalOptions() {
+      var internalEasy = document.getElementById('internalEasy').checked;
+      var internalAdvanced = document.getElementById('internalAdvanced');
+      internalAdvanced.style.display = internalEasy ? 'none' : 'block';
+    }
+    
+    function toggleExternalOptions() {
+      var externalMode = document.querySelector('input[name="externalMode"]:checked').value;
+      var externalAdvanced = document.getElementById('externalAdvanced');
+      externalAdvanced.style.display = externalMode === 'advanced' ? 'block' : 'none';
+    }
+    
+    // Custom resize functionality for the chat widget using the top-left handle
+    const chatWidget = document.getElementById("chatWidget");
+    const chatResizeHandle = document.getElementById("chatResizeHandle");
+    
+    chatResizeHandle.addEventListener("mousedown", initResize);
+    
+    function initResize(e) {
+      window.addEventListener("mousemove", startResizing);
+      window.addEventListener("mouseup", stopResizing);
+    }
+    
+    function startResizing(e) {
+      const rect = chatWidget.getBoundingClientRect();
+      const newWidth = rect.right - e.clientX;
+      const newHeight = rect.bottom - e.clientY;
+      if(newWidth > 200) { chatWidget.style.width = newWidth + "px"; }
+      if(newHeight > 150) { chatWidget.style.height = newHeight + "px"; }
+    }
+    
+    function stopResizing() {
+      window.removeEventListener("mousemove", startResizing);
+      window.removeEventListener("mouseup", stopResizing);
+    }
+  </script>
+  
+  <!-- Tutorial Script -->
+  <script>
+    // Define the tutorial steps; each step may optionally highlight an element using a CSS selector.
+    var tutorialSteps = [
+      { 
+        title: "Active Scan & Network Map", 
+        message: "This area displays your active penetration test. The network map shows devices as nodes with color-coded borders indicating their status. Watch the scan progress and see how devices are interconnected.",
+        selector: "#networkContainer"
+      },
+      { 
+        title: "Dashboard", 
+        message: "The Dashboard provides an overview of your test progress, including the timer and findings. It is your starting point to monitor current activities.",
+        selector: "a.nav-link[onclick*=\"loadSection('dashboard')\"]"
+      },
+      { 
+        title: "Vulnerability Tracker", 
+        message: "Here you can view current vulnerabilities, both open and remediated. Use this section to track and follow up on security issues.",
+        selector: "a.nav-link[onclick*=\"loadSection('vulnerabilities')\"]"
+      },
+      { 
+        title: "Documents", 
+        message: "In the Documents area you can download test reports, security audits, and executive summaries. All your important documentation is stored here.",
+        selector: "a.nav-link[onclick*=\"loadSection('documents')\"]"
+      },
+      { 
+        title: "Schedule a Test", 
+        message: "Use this button to schedule a new test. You can choose the date, time, and scan type to begin a new security assessment.",
+        selector: "button[onclick*=\"loadSection('schedule')\"]"
+      },
+      { 
+        title: "User Profile & Settings", 
+        message: "Access your profile, download the agent installer, and manage settings from here. This is where you control your account details and preferences.",
+        selector: ".profile-dropdown"
+      },
+      { 
+        title: "Chatbot Assistance", 
+        message: "Finally, meet your AI Chatbot. Click the chat button in the bottom right to ask for help or get further explanations. It’s always ready to assist you.",
+        selector: "#chatButton"
+      }
+    ];
+
+    var currentStep = 0;
+    var repositionHandler = null;
+
+    // Create or update the overlay container with four divs that leave a transparent area around the target.
+    function updateOverlayParts(target) {
+      const rect = target.getBoundingClientRect();
+      let overlayContainer = document.getElementById('tutorialOverlayContainer');
+      if (!overlayContainer) {
+         overlayContainer = document.createElement('div');
+         overlayContainer.id = 'tutorialOverlayContainer';
+         overlayContainer.style.position = 'fixed';
+         overlayContainer.style.top = '0';
+         overlayContainer.style.left = '0';
+         overlayContainer.style.width = '100%';
+         overlayContainer.style.height = '100%';
+         overlayContainer.style.zIndex = '2000';
+         document.body.appendChild(overlayContainer);
+      } else {
+         overlayContainer.innerHTML = ''; // clear previous overlays
+      }
+      
+      // Top overlay
+      const topDiv = document.createElement('div');
+      topDiv.style.position = 'fixed';
+      topDiv.style.top = '0';
+      topDiv.style.left = '0';
+      topDiv.style.width = '100%';
+      topDiv.style.height = rect.top + 'px';
+      topDiv.style.backgroundColor = 'rgba(0,0,0,0.7)';
+      
+      // Bottom overlay
+      const bottomDiv = document.createElement('div');
+      bottomDiv.style.position = 'fixed';
+      bottomDiv.style.top = rect.bottom + 'px';
+      bottomDiv.style.left = '0';
+      bottomDiv.style.width = '100%';
+      bottomDiv.style.height = (window.innerHeight - rect.bottom) + 'px';
+      bottomDiv.style.backgroundColor = 'rgba(0,0,0,0.7)';
+      
+      // Left overlay
+      const leftDiv = document.createElement('div');
+      leftDiv.style.position = 'fixed';
+      leftDiv.style.top = rect.top + 'px';
+      leftDiv.style.left = '0';
+      leftDiv.style.width = rect.left + 'px';
+      leftDiv.style.height = rect.height + 'px';
+      leftDiv.style.backgroundColor = 'rgba(0,0,0,0.7)';
+      
+      // Right overlay
+      const rightDiv = document.createElement('div');
+      rightDiv.style.position = 'fixed';
+      rightDiv.style.top = rect.top + 'px';
+      rightDiv.style.left = rect.right + 'px';
+      rightDiv.style.width = (window.innerWidth - rect.right) + 'px';
+      rightDiv.style.height = rect.height + 'px';
+      rightDiv.style.backgroundColor = 'rgba(0,0,0,0.7)';
+      
+      overlayContainer.appendChild(topDiv);
+      overlayContainer.appendChild(bottomDiv);
+      overlayContainer.appendChild(leftDiv);
+      overlayContainer.appendChild(rightDiv);
+    }
+
+    // Highlight the target element by appending an absolutely positioned border.
+    function highlightElement(element) {
+      // If element is static, force a relative positioning to create a stacking context.
+      if (window.getComputedStyle(element).position === "static") {
+        element.style.position = "relative";
+      }
+      var highlight = document.createElement("div");
+      highlight.className = "tutorial-highlight";
+      highlight.style.top = "0";
+      highlight.style.left = "0";
+      highlight.style.width = element.offsetWidth + "px";
+      highlight.style.height = element.offsetHeight + "px";
+      // The CSS rule in the head sets z-index: 2101 for .tutorial-highlight.
+      element.appendChild(highlight);
+    }
+
+    // Remove any highlight elements from the page.
+    function removeHighlight() {
+      var highlights = document.querySelectorAll(".tutorial-highlight");
+      highlights.forEach(function(h) {
+        h.parentNode.removeChild(h);
+      });
+    }
+
+    // Position the popup near the target element.
+    function updatePopupPosition(popup, target) {
+      var offset = 10;
+      var targetRect = target.getBoundingClientRect();
+      var popupWidth = popup.offsetWidth;
+      var popupHeight = popup.offsetHeight;
+      var left, top;
+      // Try to position the popup to the right of the target.
+      if (targetRect.right + offset + popupWidth <= window.innerWidth) {
+        left = targetRect.right + offset;
+        top = targetRect.top;
+      } else if (targetRect.left - offset - popupWidth >= 0) {
+        // Otherwise, position to the left.
+        left = targetRect.left - offset - popupWidth;
+        top = targetRect.top;
+      } else {
+        // Fallback: center the popup.
+        left = (window.innerWidth - popupWidth) / 2;
+        top = (window.innerHeight - popupHeight) / 2;
+      }
+      // Adjust if offscreen vertically.
+      if (top + popupHeight > window.innerHeight) {
+        top = window.innerHeight - popupHeight - offset;
+      }
+      if (top < 0) {
+        top = offset;
+      }
+      popup.style.left = left + "px";
+      popup.style.top = top + "px";
+    }
+
+    // Start the tutorial by hiding the original popup and showing the first step.
+    function startTutorial() {
+      document.getElementById("demoPopup").style.display = "none";
+      showTutorialStep(currentStep);
+    }
+
+    function skipTutorial() {
+        document.getElementById("demoPopup").style.display = "none";
+      }
+
+
+    // Create and display the tutorial popup.
+    function showTutorialStep(stepIndex) {
+      var step = tutorialSteps[stepIndex];
+
+      // Remove any previous overlay container.
+      var existingOverlay = document.getElementById('tutorialOverlayContainer');
+      if (existingOverlay) {
+        existingOverlay.remove();
+      }
+      
+      // If a selector is provided, update overlays and highlight the target.
+      if (step.selector) {
+        var target = document.querySelector(step.selector);
+        if (target) {
+          updateOverlayParts(target);
+          removeHighlight();
+          highlightElement(target);
+        }
+      }
+      
+      // Create the tutorial popup.
+      var popup = document.createElement("div");
+      popup.className = "tutorial-popup";
+      popup.style.left = (window.innerWidth - 300) / 2 + "px";
+      popup.style.top = (window.innerHeight - 150) / 2 + "px";
+
+      var titleEl = document.createElement("h2");
+      titleEl.innerText = step.title;
+
+      var messageEl = document.createElement("p");
+      messageEl.innerText = step.message;
+
+      var okButton = document.createElement("button");
+      okButton.innerText = "OK";
+      okButton.onclick = function() {
+        if (repositionHandler) {
+          window.removeEventListener("scroll", repositionHandler);
+          window.removeEventListener("resize", repositionHandler);
+          repositionHandler = null;
+        }
+        removeHighlight();
+        var overlayContainer = document.getElementById('tutorialOverlayContainer');
+        if (overlayContainer) {
+          overlayContainer.remove();
+        }
+        document.body.removeChild(popup);
+        currentStep++;
+        if (currentStep < tutorialSteps.length) {
+          showTutorialStep(currentStep);
+        }
+      };
+
+      popup.appendChild(titleEl);
+      popup.appendChild(messageEl);
+      popup.appendChild(okButton);
+      document.body.appendChild(popup);
+
+      // If the step has a selector, position the popup relative to the target.
+      if (step.selector) {
+        var target = document.querySelector(step.selector);
+        if (target) {
+          updatePopupPosition(popup, target);
+          repositionHandler = function() {
+            updatePopupPosition(popup, target);
+            updateOverlayParts(target);
+          };
+          window.addEventListener("scroll", repositionHandler);
+          window.addEventListener("resize", repositionHandler);
+        }
+      }
+    }
+  </script>
+  
+  <!-- Particle Effect Script (assumes script.js initializes the effect) -->
+  <script src="script.js"></script>
+  <!-- Optional: Clarity Analytics -->
+  <script>
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "q374igllhp");
+  </script>
+  <script>
+    feather.replace();
+  </script>
+</body>
+</html>
+

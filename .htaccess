@@ -1,0 +1,24 @@
+# Enable rewrite engine
+RewriteEngine On
+
+# Base directory
+RewriteBase /
+
+# Serve static files directly if they exist
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Serve static directories directly
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Serve React Router fallback for non-static requests
+RewriteRule ^ /index.html [L]
+
+# Proper MIME types
+AddType application/javascript .js
+AddType text/css .css
+
+# CORS Headers
+Header set Access-Control-Allow-Origin "*"
+

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/av.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How It Works - AccessVector</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <link href="how-it-works.css" rel="stylesheet">
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+    <!-- Background elements -->
+    <div class="background-wrapper"></div>
+    <canvas id="particleCanvas" class="particle-field"></canvas>
+    <div class="bg-gradient"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-4">
+                    <a href="/" class="flex items-center space-x-4" title="Go to Homepage">
+                        <img src="/av.svg" alt="AccessVector Logo" class="h-8 w-auto nav-logo">
+                        <span class="text-2xl font-bold gradient-text">AccessVector™</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/#features" class="nav-link">Features</a>
+                    <a href="how-it-works" class="nav-link">How It Works</a>
+                    <a href="/compare" class="nav-link">What Makes Us Different</a>
+                    <a href="/founder" class="nav-link">About the Founder</a>
+                    <a href="mailto:justin@accessvector.ai" class="contact-button animate-glow">
+                        <i data-feather="mail"></i>
+                        Contact Us
+                    </a>
+                </div>
+                <button class="md:hidden mobile-menu-button">
+                    <i data-feather="menu" class="h-6 w-6 text-gray-400"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu hidden md:hidden">
+            <div class="px-4 pt-2 pb-4 space-y-3 bg-black/95 backdrop-blur-xl border-t border-red-900/20">
+                <a href="/" class="mobile-link">Home</a>
+                <a href="/#features" class="mobile-link">Features</a>
+                <a href="/compare" class="mobile-link">What Makes Us Different</a>
+                <a href="/founder" class="mobile-link">About the Founder</a>
+                <a href="mailto:ether@ether-net.tech" class="mobile-link contact-button-mobile">
+                    <i data-feather="mail"></i>
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="content-wrapper">
+        <!-- Hero Section -->
+        <div class="relative py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="text-4xl md:text-5xl font-bold text-center mb-12 gradient-text-hero">
+                    How AccessVector Works
+                </h1>
+                <p class="text-xl text-gray-400 text-center max-w-3xl mx-auto mb-16">
+                    Secure, automated penetration testing designed for seamless integration into your security workflow.
+                </p>
+
+                <!-- Workflow Steps -->
+                <div class="space-y-24">
+                    <!-- Client Portal -->
+                    <div class="workflow-card">
+                        <div class="flex items-start gap-8">
+                            <div class="workflow-number">1</div>
+                            <div class="space-y-6 flex-1">
+                                <h2 class="text-2xl font-bold text-red-400">Client Portal</h2>
+                                <p class="text-gray-400">Access your account through a secure login portal on AccessVector.ai</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="feature-highlight">
+                                        <i data-feather="lock" class="text-cyan-400"></i>
+                                        <span>Secure Authentication</span>
+                                    </div>
+                                    <div class="feature-highlight">
+                                        <i data-feather="layout" class="text-cyan-400"></i>
+                                        <span>Centralized Dashboard</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testing Options -->
+                    <div class="workflow-card">
+                        <div class="flex items-start gap-8">
+                            <div class="workflow-number">2</div>
+                            <div class="space-y-6 flex-1">
+                                <h2 class="text-2xl font-bold text-red-400">Assessment Options</h2>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                    <!-- Internal Testing -->
+                                    <div class="testing-option-card">
+                                        <div class="option-header">
+                                            <i data-feather="hard-drive" class="text-red-400"></i>
+                                            <h3 class="text-xl font-semibold">Internal Testing</h3>
+                                        </div>
+                                        <p class="text-gray-400">Install our secure app within your network for comprehensive internal security assessments.</p>
+                                    </div>
+                                    <!-- External Testing -->
+                                    <div class="testing-option-card">
+                                        <div class="option-header">
+                                            <i data-feather="globe" class="text-red-400"></i>
+                                            <h3 class="text-xl font-semibold">External Testing</h3>
+                                        </div>
+                                        <p class="text-gray-400">Cloud-hosted VM performs testing on your public-facing infrastructure with zero installation.</p>
+                                    </div>
+                                    <!-- Cyber Attack Simulation -->
+                                    <div class="testing-option-card">
+                                        <div class="option-header">
+                                            <i data-feather="crosshair" class="text-red-400"></i>
+                                            <h3 class="text-xl font-semibold">Attack Simulation</h3>
+                                        </div>
+                                        <p class="text-gray-400">Test your security team's response capabilities with realistic cyber attack simulations on your infrastructure.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Assessment Reports -->
+                    <div class="workflow-card">
+                        <div class="flex items-start gap-8">
+                            <div class="workflow-number">3</div>
+                            <div class="space-y-6 flex-1">
+                                <h2 class="text-2xl font-bold text-red-400">Detailed Reports</h2>
+                                <p class="text-gray-400">Comprehensive reports with actionable insights, accessible directly through your portal.</p>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <div class="report-feature">
+                                        <i data-feather="alert-triangle" class="text-cyan-400"></i>
+                                        <span>Vulnerability Details</span>
+                                    </div>
+                                    <div class="report-feature">
+                                        <i data-feather="bar-chart-2" class="text-cyan-400"></i>
+                                        <span>Risk Assessment</span>
+                                    </div>
+                                    <div class="report-feature">
+                                        <i data-feather="shield" class="text-cyan-400"></i>
+                                        <span>Security Recommendations</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Benefits -->
+                <div class="mt-24">
+                    <h2 class="text-3xl font-bold text-center mb-12 gradient-text">Key Features & Benefits</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="benefit-card">
+                            <i data-feather="box" class="text-red-400"></i>
+                            <h3>Convenience</h3>
+                            <p>Single portal for all testing and reporting needs</p>
+                        </div>
+                        <div class="benefit-card">
+                            <i data-feather="git-branch" class="text-red-400"></i>
+                            <h3>Flexibility</h3>
+                            <p>Choose between internal or external testing methods</p>
+                        </div>
+                        <div class="benefit-card">
+                            <i data-feather="trending-up" class="text-red-400"></i>
+                            <h3>Scalability</h3>
+                            <p>Cloud-hosted solutions for quick deployment</p>
+                        </div>
+                        <div class="benefit-card">
+                            <i data-feather="zap" class="text-red-400"></i>
+                            <h3>Actionable Insights</h3>
+                            <p>Clear guidance for vulnerability mitigation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+	</div>
+        <!-- Footer -->
+        <footer class="bg-zinc-900/50 py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center text-gray-400">
+                    <p>&copy;     AccessVector™ is a registered trademark of AccessVector Inc. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Feather Icons
+        document.addEventListener('DOMContentLoaded', () => {
+            feather.replace();
+        });
+    </script>
+  <script>
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "q374igllhp");
+  </script>
+</body>
+</html>

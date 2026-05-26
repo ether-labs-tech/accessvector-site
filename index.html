@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary Meta Tags -->
+  <title>AccessVector - Internal & External Security Assessment for MSPs</title>
+  <meta name="title" content="AccessVector - Internal & External Security Assessment for MSPs" />
+  <meta name="description" content="On-demand internal and external security assessment for MSP client networks and small businesses. Identify misconfigurations, credential exposure, and realistic attack paths between formal testing engagements." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://accessvector.ai/" />
+  <meta name="keywords" content="MSP security, internal security assessment, external attack surface, Active Directory security, credential exposure, penetration testing, AccessVector" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://accessvector.ai/" />
+  <meta property="og:title" content="AccessVector - Internal & External Security Assessment for MSPs" />
+  <meta property="og:description" content="On-demand internal and external security assessment for MSP client networks. Identify misconfigurations, credential exposure, and realistic attack paths." />
+  <meta property="og:image" content="https://accessvector.ai/og-image.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://accessvector.ai/" />
+  <meta name="twitter:title" content="AccessVector - Internal & External Security Assessment for MSPs" />
+  <meta name="twitter:description" content="On-demand internal and external security assessment for MSP client networks. Identify misconfigurations, credential exposure, and realistic attack paths." />
+  <meta name="twitter:image" content="https://accessvector.ai/og-image.jpg" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+
+  <!-- Custom Styles and Animations -->
+  <style>
+    /* Keyframes for a smooth, "alive" glowing border */
+    @keyframes glowing {
+      0% { box-shadow: 0 0 5px 2px rgba(6, 182, 212, 0.7); }
+      50% { box-shadow: 0 0 20px 4px rgba(6, 182, 212, 1); }
+      100% { box-shadow: 0 0 5px 2px rgba(6, 182, 212, 0.7); }
+    }
+    /* Demo button with a black background, animated cyan border glow,
+       and hover effect to fill with cyan */
+    .demo-button {
+      background-color: #000000;
+      border: 2px solid #06B6D4;
+      color: #ffffff;
+      font-weight: bold;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+      animation: glowing 2s infinite;
+    }
+    .demo-button:hover {
+      background-color: #06B6D4;
+      animation: none;
+      box-shadow: 0 0 20px 4px rgba(6, 182, 212, 1);
+    }
+
+    /* Remove any unwanted animation on feature cards */
+    .feature-card.animate-on-scroll {
+      animation: none !important;
+    }
+
+    /* Positioning for the demo button on desktop:
+       On wide screens, align the button to the right edge of the centered nav container.
+       When the viewport is narrower than 1280px, use a minimal right offset.
+    */
+    @media (min-width: 1280px) {
+      .fixed-demo-button {
+        right: calc((100% - 80rem)/2 - 0.5rem);
+      }
+    }
+    @media (min-width: 768px) and (max-width: 1279px) {
+      .fixed-demo-button {
+        right: 1rem;
+      }
+    }
+
+    /* Custom cyan class for the mobile modal OK button */
+    .custom-cyan-btn {
+      background-color: #06B6D4;
+      transition: background-color 0.3s ease;
+    }
+    .custom-cyan-btn:hover {
+      background-color: #05A3BF;
+    }
+
+    /* Founder credibility badge in the hero */
+    .founder-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 1.1rem;
+      margin-bottom: 1.75rem;
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      border-radius: 9999px;
+      background: rgba(6, 182, 212, 0.06);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #a5f3fc;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    }
+    .founder-badge:hover {
+      border-color: rgba(6, 182, 212, 0.75);
+      background: rgba(6, 182, 212, 0.12);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .founder-badge i {
+      width: 14px;
+      height: 14px;
+      stroke-width: 2.25;
+    }
+    .founder-badge .badge-arrow {
+      opacity: 0.6;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .founder-badge:hover .badge-arrow {
+      opacity: 1;
+      transform: translateX(3px);
+    }
+    @media (max-width: 480px) {
+      .founder-badge {
+        font-size: 0.7rem;
+        padding: 0.4rem 0.85rem;
+        letter-spacing: 0.06em;
+      }
+    }
+  </style>
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "AccessVector",
+    "url": "https://accessvector.ai/",
+    "logo": "https://accessvector.ai/logo.png",
+    "sameAs": [
+      "https://www.linkedin.com/company/accessvector"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Fixed background -->
+  <div class="background-wrapper"></div>
+  <div class="bg-gradient"></div>
+  <canvas id="particleCanvas" class="particle-field"></canvas>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center space-x-4">
+          <a href="/" class="flex items-center space-x-4" title="Go to Homepage">
+            <img src="/av.svg" alt="AccessVector Logo" class="h-8 w-auto nav-logo">
+            <span class="text-2xl font-bold gradient-text">AccessVector™</span>
+          </a>
+        </div>
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="#service" class="nav-link">Overview</a>
+          <a href="#features" class="nav-link">What We Assess</a>
+          <a href="#how-it-works-section" class="nav-link">How It Works</a>
+          <a href="/compare" class="nav-link">Why Us</a>
+          <a href="/founder" class="nav-link">Founder</a>
+          <a href="mailto:justin@accessvector.ai?subject=Request%20AccessVector%20Demo" class="contact-button animate-glow">
+            <i data-feather="zap"></i>
+            Request Demo
+          </a>
+        </div>
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden mobile-menu-button">
+          <i data-feather="menu" class="h-6 w-6 text-gray-400"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu hidden md:hidden">
+      <div class="px-4 pt-2 pb-4 space-y-3 bg-black/95 backdrop-blur-xl border-t border-red-900/20">
+        <a href="#service" class="mobile-link">Overview</a>
+        <a href="#features" class="mobile-link">What We Assess</a>
+        <a href="#how-it-works-section" class="mobile-link">How It Works</a>
+        <a href="/compare" class="mobile-link">Why Us</a>
+        <a href="/founder" class="mobile-link">Founder</a>
+        <a href="mailto:justin@accessvector.ai?subject=Request%20AccessVector%20Demo" class="mobile-link contact-button-mobile">
+          <i data-feather="zap"></i>
+          Request Demo
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Content wrapper -->
+  <div class="content-wrapper">
+    <!-- Hero Section -->
+    <div class="relative min-h-screen flex items-center">
+      <!-- Popup for Demo Customer Portal -->
+      <!-- Hidden: re-enable by uncommenting this block, the #mobileModal markup below, and the demo button JS handler. -->
+      <!--
+      <div class="absolute top-20 left-1/2 transform -translate-x-1/2 z-50 md:fixed md:top-24 md:left-auto md:translate-x-0 fixed-demo-button">
+        <a id="demoPopupButton" href="/demo" class="demo-button">
+          <i data-feather="zap"></i>
+          <span class="uppercase">NEW:</span>
+          <span>Customer Portal Demo!</span>
+        </a>
+      </div>
+      -->
+
+      <div class="hero-gif-container">
+        <video 
+          autoplay 
+          loop 
+          muted 
+          playsinline 
+          class="hero-video"
+          loading="lazy"
+          preload="none"
+        >
+          <source src="/globe.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <h1 class="text-5xl md:text-7xl font-bold mb-6 gradient-text-hero typing-effect">
+            Internal & External<br>Security Assessment
+          </h1>
+          <a href="/founder" class="founder-badge" title="About the founder">
+            <i data-feather="shield"></i>
+            <span>Built by an NSA &amp; USCYBERCOM-Trained Operator</span>
+            <i data-feather="arrow-right" class="badge-arrow"></i>
+          </a>
+          <p class="text-xl md:text-2xl text-gray-400 mb-12 max-w-3xl mx-auto">
+            Practical security visibility for businesses and MSPs
+            <span class="block mt-2 text-lg text-gray-500">Affordable, actionable, and on-demand</span>
+          </p>
+          <div class="flex justify-center gap-6">
+            <a href="mailto:justin@accessvector.ai?subject=Request%20AccessVector%20Demo" class="contact-button animate-glow">
+              Request a Demo
+              <i data-feather="chevron-right"></i>
+            </a>
+            <a href="#service" class="secondary-button">
+              Learn More
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- What AccessVector Is -->
+    <section id="service" class="relative py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl font-bold gradient-text mb-6">What AccessVector Is</h2>
+          <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto">
+            AccessVector performs automated internal and external assessments combined with expert guided analysis to identify meaningful security weaknesses in your environment.
+          </p>
+          <p class="text-lg text-gray-500 max-w-3xl mx-auto mt-4">
+            It is designed to answer a simple question: <span class="text-red-400 font-semibold">If an attacker gained access today, what would realistically be at risk?</span>
+          </p>
+          <p class="text-lg text-cyan-400 font-semibold max-w-3xl mx-auto mt-4">
+            Real security insights, not checkbox reports.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-12">
+          <div class="bg-black/40 p-8 rounded-lg border border-red-900/20">
+            <h3 class="text-xl font-semibold text-red-400 mb-4">This Is Not a Full Penetration Test</h3>
+            <p class="text-gray-400 mb-4">
+              AccessVector provides practical internal security visibility at a fraction of the cost of traditional pen testing.
+            </p>
+            <p class="text-gray-400 font-semibold">AccessVector is NOT:</p>
+            <ul class="text-gray-400 mt-2 space-y-2">
+              <li>• A full manual penetration test</li>
+              <li>• A red team or adversary simulation</li>
+              <li>• Exploit heavy testing</li>
+              <li>• A compliance checkbox tool</li>
+            </ul>
+          </div>
+
+          <div class="bg-black/40 p-8 rounded-lg border border-cyan-900/20">
+            <h3 class="text-xl font-semibold text-cyan-400 mb-4">Real Security Insights</h3>
+            <p class="text-gray-400 mb-4">
+              Get the security visibility most MSPs don't provide, without the complexity or cost of full penetration testing.
+            </p>
+            <p class="text-gray-400 font-semibold">Ideal for organizations that:</p>
+            <ul class="text-gray-400 mt-2 space-y-2">
+              <li>• Can't afford annual pen tests</li>
+              <li>• Need more than basic MSP security</li>
+              <li>• Want practical security visibility</li>
+              <li>• Need to prioritize remediation efforts</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Who This Is For -->
+        <div class="max-w-5xl mx-auto">
+          <div class="bg-gradient-to-r from-red-900/10 to-cyan-900/10 p-8 rounded-lg border border-red-900/30">
+            <h3 class="text-2xl font-semibold text-center gradient-text mb-6">Who This Is For</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-gray-400">
+              <div>
+                <h4 class="text-lg font-semibold text-cyan-400 mb-3">For Small & Medium Businesses</h4>
+                <p>
+                  Get enterprise-level internal security assessment without enterprise pricing. Most SMBs rely on Managed Service Providers (MSPs) for availability and basic security—AccessVector adds the internal threat visibility you've been missing.
+                </p>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold text-cyan-400 mb-3">For Managed Service Providers (MSPs)</h4>
+                <p>
+                  Differentiate your offering with internal security assessment for your clients. Add a high-value security service without needing offensive security expertise in-house.
+                </p>
+              </div>
+            </div>
+            <p class="text-center text-gray-500 mt-6 text-sm">
+              Note: For organizations already conducting annual penetration tests, AccessVector provides ongoing visibility between formal engagements.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What We Assess -->
+    <div id="features" class="relative py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl font-bold gradient-text mb-6">What We Assess</h2>
+          <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+            AccessVector focuses on high impact internal and external exposure
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <!-- Credential & AD Security -->
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i data-feather="key"></i>
+            </div>
+            <h3>Credential & AD Security</h3>
+            <ul>
+              <li><i data-feather="check-circle"></i>Credential exposure and reuse</li>
+              <li><i data-feather="check-circle"></i>Active Directory misconfigurations</li>
+              <li><i data-feather="check-circle"></i>Privilege escalation paths</li>
+            </ul>
+          </div>
+
+          <!-- Lateral Movement -->
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i data-feather="share-2"></i>
+            </div>
+            <h3>Lateral Movement Risk</h3>
+            <ul>
+              <li><i data-feather="check-circle"></i>Lateral movement opportunities</li>
+              <li><i data-feather="check-circle"></i>Risk from configuration drift</li>
+              <li><i data-feather="check-circle"></i>Realistic compromise paths</li>
+            </ul>
+          </div>
+
+          <!-- Correlated Analysis -->
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i data-feather="activity"></i>
+            </div>
+            <h3>Intelligent Correlation</h3>
+            <ul>
+              <li><i data-feather="check-circle"></i>AI assisted analysis</li>
+              <li><i data-feather="check-circle"></i>Findings correlated into risk narratives</li>
+              <li><i data-feather="check-circle"></i>Reduced noise, prioritized results</li>
+            </ul>
+          </div>
+
+          <!-- External Attack Surface -->
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i data-feather="globe"></i>
+            </div>
+            <h3>External Attack Surface</h3>
+            <ul>
+              <li><i data-feather="check-circle"></i>Public-facing exposure assessment</li>
+              <li><i data-feather="check-circle"></i>Internet-exposed services and risks</li>
+              <li><i data-feather="check-circle"></i>External reconnaissance perspective</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <div id="how-it-works-section" class="relative py-24 bg-gradient-to-b from-transparent via-zinc-900/50 to-transparent">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold text-center mb-12 gradient-text">How It Works</h2>
+        <div class="max-w-4xl mx-auto">
+          <div class="space-y-6">
+            <div class="investment-card flex gap-6">
+              <div class="investment-icon flex-shrink-0">
+                <span class="text-2xl font-bold text-red-400">1</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-red-400 mb-2">Lightweight Deployment</h3>
+                <p class="text-gray-400">A lightweight internal agent is deployed within the client environment</p>
+              </div>
+            </div>
+
+            <div class="investment-card flex gap-6">
+              <div class="investment-icon flex-shrink-0">
+                <span class="text-2xl font-bold text-red-400">2</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-red-400 mb-2">Automated Assessment</h3>
+                <p class="text-gray-400">Automated assessment collects internal security signals</p>
+              </div>
+            </div>
+
+            <div class="investment-card flex gap-6">
+              <div class="investment-icon flex-shrink-0">
+                <span class="text-2xl font-bold text-red-400">3</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-red-400 mb-2">AI Assisted Analysis</h3>
+                <p class="text-gray-400">AI assisted analysis correlates findings into risk narratives</p>
+              </div>
+            </div>
+
+            <div class="investment-card flex gap-6">
+              <div class="investment-icon flex-shrink-0">
+                <span class="text-2xl font-bold text-red-400">4</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-red-400 mb-2">Human Review</h3>
+                <p class="text-gray-400">Human review validates and curates results</p>
+              </div>
+            </div>
+
+            <div class="investment-card flex gap-6">
+              <div class="investment-icon flex-shrink-0">
+                <span class="text-2xl font-bold text-red-400">5</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-red-400 mb-2">Report Delivery</h3>
+                <p class="text-gray-400">A clear, actionable report is delivered</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-12 bg-black/40 p-8 rounded-lg border border-cyan-900/20 text-center">
+            <p class="text-lg text-cyan-400 font-semibold">
+              Assessments are non disruptive and designed for production environments
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deliverables Section -->
+    <div id="deliverables" class="relative py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold text-center mb-12 gradient-text">Deliverables</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="investment-card">
+            <div class="investment-icon">
+              <i data-feather="file-text"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-red-400 mb-2">Executive Summary</h3>
+            <p class="text-gray-400">
+              Executive summary suitable for client leadership
+            </p>
+          </div>
+
+          <div class="investment-card">
+            <div class="investment-icon">
+              <i data-feather="alert-triangle"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-red-400 mb-2">Prioritized Findings</h3>
+            <p class="text-gray-400">
+              Prioritized findings with business impact explained
+            </p>
+          </div>
+
+          <div class="investment-card">
+            <div class="investment-icon">
+              <i data-feather="tool"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-red-400 mb-2">Remediation Guidance</h3>
+            <p class="text-gray-400">
+              Actionable remediation guidance for MSP technicians and IT staff
+            </p>
+          </div>
+
+          <div class="investment-card">
+            <div class="investment-icon">
+              <i data-feather="users"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-red-400 mb-2">Optional Walkthrough</h3>
+            <p class="text-gray-400">
+              Optional walkthrough with MSP or business leadership
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Built for Real Environments -->
+    <div class="relative py-24 bg-gradient-to-b from-transparent via-zinc-900/50 to-transparent">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-4xl font-bold gradient-text mb-6">Built by Security Practitioners</h2>
+          <p class="text-xl text-gray-400 mb-8">
+            AccessVector was built by offensive security practitioners with experience inside enterprise and government networks. It focuses on practical risk, not theoretical findings—delivering the security visibility small and medium businesses need without the complexity they can't afford.
+          </p>
+          <p class="text-2xl text-red-400 font-semibold">
+            Real security insights. No pen test required.
+          </p>
+          <div class="mt-12 flex justify-center gap-6">
+            <a href="mailto:justin@accessvector.ai?subject=Request%20AccessVector%20Demo" class="contact-button animate-glow">
+              <i data-feather="zap"></i>
+              Request a Demo
+            </a>
+            <a href="mailto:justin@accessvector.ai?subject=AccessVector%20Service%20Inquiry" class="secondary-button">
+              <i data-feather="mail"></i>
+              Request Service
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-900/50 py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center text-gray-400">
+          <p>&copy; AccessVector™ is a registered trademark of AccessVector Inc. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Mobile Modal (paired with the hidden Customer Portal Demo button above) -->
+  <!--
+  <div id="mobileModal" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden z-50">
+    <div class="bg-gray-800 rounded-lg p-6 max-w-sm mx-auto shadow-lg">
+      <p class="text-gray-100 mb-4">
+        Sorry, the Customer Portal is not available via mobile devices. Our mobile app is currently in development. Please use a laptop or PC to access the portal.
+      </p>
+      <button id="closeModal" class="custom-cyan-btn text-white font-bold py-2 px-4 rounded">
+        OK
+      </button>
+    </div>
+  </div>
+  -->
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function(){
+      // Initialize feather icons
+      feather.replace();
+
+      /* Customer Portal Demo button handlers — disabled along with the hidden button/modal above.
+      var demoButton = document.getElementById("demoPopupButton");
+      var mobileModal = document.getElementById("mobileModal");
+      var closeModal = document.getElementById("closeModal");
+
+      demoButton.addEventListener("click", function(e) {
+        if(window.matchMedia("(max-width: 767px)").matches) {
+          e.preventDefault();
+          mobileModal.classList.remove("hidden");
+        }
+      });
+
+      closeModal.addEventListener("click", function(){
+        mobileModal.classList.add("hidden");
+      });
+      */
+    });
+  </script>
+  <!-- Clarity tracking code for https://accessvector.ai -->
+  <script>
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "q374igllhp");
+  </script>
+</body>
+</html>
+

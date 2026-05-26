@@ -57,12 +57,13 @@ For a different domain, edit `ServerName`, `ServerAlias`, and the
 ## Updating the live site
 
 ```sh
-cd /var/www/accessvector
-sudo git pull
+sudo /var/www/accessvector/deploy/deploy.sh
 ```
 
-Apache reads files on every request — no reload needed unless you change
-the vhost.
+The script fast-forwards `main`, reinstalls the vhost only if
+`deploy/accessvector.conf` has changed (running `apache2ctl configtest`
+before reloading), and otherwise touches nothing — Apache serves static
+files live on every request.
 
 ## Project structure
 
@@ -74,5 +75,6 @@ the vhost.
 | `script.js`                | Particle animation, scroll, mobile menu       |
 | `.htaccess`                | Per-directory Apache rewrites (clean URLs)    |
 | `deploy/accessvector.conf` | Production vhost (HTTPS, redirects, caching)  |
+| `deploy/deploy.sh`         | Pull latest + reinstall vhost if changed      |
 | `sitemap.xml`              | Search engine sitemap                         |
 | `globe.mp4`, `*.png`, `*.jpg`, `*.svg` | Media assets                      |
